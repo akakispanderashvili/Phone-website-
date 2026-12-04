@@ -54,34 +54,77 @@
   function priceItem(p, base) {
     return '<li class="' + base + '__item">' +
       '<span class="' + base + '__name">' + esc(pick(p.name)) + '</span>' +
+      '<span class="' + base + '__dots" aria-hidden="true"></span>' +
       '<span class="' + base + '__price">' + esc(p.price) + '&nbsp;' + esc(C.currency) + '</span>' +
-      (p.note && base === 'menu' ? '<span class="menu__note">' + esc(pick(p.note)) + '</span>' : '') +
+      (p.note ? '<span class="' + base + '__note">' + esc(pick(p.note)) + '</span>' : '') +
       '</li>';
   }
 
+  var two = function (n) { return ('0' + n).slice(-2); };
+  var money = function (n) { return esc(n) + '&nbsp;' + esc(C.currency); };
+  var bookLink = function (cls, label) {
+    return '<a class="' + cls + '" href="' + esc(C.bookingUrl) + '" target="_blank" rel="noopener">' + esc(label) + ' <span aria-hidden="true">→</span></a>';
+  };
+
   function renderDynamic() {
-    // Hero mini menu (first 4 prices)
-    $('#hero-prices').innerHTML = C.prices.slice(0, 4).map(function (p) { return priceItem(p, 'menu-mini'); }).join('');
+    // Hero stats
+    $('#stats').innerHTML = [
+      ['1918', t('hero.stat.est')],
+      [two(C.barbers.length), t('hero.stat.barbers')],
+      [two(C.prices.length), t('hero.stat.services')],
+    ].map(function (s) { return '<li><b>' + esc(s[0]) + '</b><span>' + esc(s[1]) + '</span></li>'; }).join('');
 
     // Ticker (duplicated for a seamless loop)
     var words = [1, 2, 3, 4, 5].map(function (n) { return '<span>' + esc(t('ticker.' + n)) + '</span><i>✦</i>'; }).join('');
     $('#ticker').innerHTML = '<div>' + words + words + '</div><div>' + words + words + '</div>';
 
-    // Crew: police line-up cards
-    $('#crew-grid').innerHTML = C.barbers.map(function (b, i) {
-      var name = pick(b.name), nick = pick(b.nickname), no = ('0' + (i + 1)).slice(-2);
-      return '<article class="suspect reveal" style="--d:' + (i * 90) + 'ms">' +
-        '<div class="suspect__photo">' +
-          '<span class="suspect__no">No. ' + no + '</span>' +
-          '<img src="' + esc(b.image) + '" alt="' + esc(name + ' ' + nick) + '" loading="lazy" width="480" height="570">' +
-        '</div>' +
-        '<div class="suspect__body">' +
-          '<p class="suspect__nick">' + esc(nick) + '</p>' +
-          '<h3 class="suspect__name">' + esc(name) + '</h3>' +
-          '<p class="suspect__spec">' + esc(pick(b.specialty)) + '</p>' +
-          '<a class="link-arrow" href="' + esc(C.bookingUrl) + '" target="_blank" rel="noopener">' + esc(t('crew.book')) + ' <span aria-hidden="true">→</span></a>' +
+    // Signature services
+    $('#services-grid').innerHTML = C.services.map(function (s, i) {
+      var name = pick(s.name);
+      return '<article class="service reveal" style="--d:' + (i * 90) + 'ms">' +
+        '<div class="service__media"><img src="' + esc(s.image) + '" alt="' + esc(name) + '" loading="lazy" width="800" height="1000">' +
+          '<span class="service__no">' + two(i + 1) + '</span></div>' +
+        '<div class="service__body">' +
+          '<div class="service__top"><h3 class="service__name">' + esc(name) + '</h3>' +
+          '<p class="service__price">' + t('services.from').replace('{p}', money(s.priceFrom)) + '</p></div>' +
+          '<p class="service__desc">' + esc(pick(s.desc)) + '</p>' +
+          '<div class="service__foot"><span class="service__time">' + esc(pick(s.duration)) + '</span>' +
+          bookLink('link-arrow', t('services.book')) + '</div>' +
         '</div></article>';
     }).join('');
+
+    // Team
+    $('#team-grid').innerHTML = C.barbers.map(function (b, i) {
+      var name = pick(b.name), nick = pick(b.nickname);
+      return '<article class="member reveal" style="--d:' + (i * 90) + 'ms">' +
+        '<div class="member__photo">' +
+          '<img src="' + esc(b.image) + '" alt="' + esc(name + ' ' + nick) + '" loading="lazy" width="720" height="900">' +
+          '<span class="member__no">' + two(i + 1) + '</span>' +
+          bookLink('member__book', t('team.book')) +
+        '</div>' +
+        '<p class="member__nick">' + esc(nick) + '</p>' +
+        '<h3 class="member__name">' + esc(name) + '</h3>' +
+        '<p class="member__spec">' + esc(pick(b.specialty)) + '</p>' +
+        '</article>';
+    }).join('');
+
+    // Reviews (only real ones from config; otherwise an invitation card)
+    var reviews = C.reviews || [];
+    $('#reviews-grid').innerHTML = reviews.length
+      ? reviews.map(function (r, i) {
+          return '<figure class="review reveal" style="--d:' + (i % 3) * 90 + 'ms">' +
+            '<span class="review__mark" aria-hidden="true">“</span>' +
+            '<blockquote>' + esc(pick(r.text)) + '</blockquote>' +
+            '<figcaption><b>' + esc(r.author) + '</b>' + (r.source ? '<span>' + esc(r.source) + '</span>' : '') + '</figcaption>' +
+            '</figure>';
+        }).join('')
+      : '<div class="review review--empty reveal">' +
+          '<span class="review__mark" aria-hidden="true">“</span>' +
+          '<div><h3>' + esc(t('reviews.empty.title')) + '</h3>' +
+          '<p>' + esc(t('reviews.empty.text')) + '</p></div>' +
+          '<a class="btn btn--light" href="' + esc(C.instagram) + '" target="_blank" rel="noopener">' + esc(t('reviews.empty.cta')) + ' <span aria-hidden="true">→</span></a>' +
+        '</div>';
+    $('#reviews-grid').classList.toggle('is-empty', !reviews.length);
 
     // Full price list
     $('#price-list').innerHTML = C.prices.map(function (p) { return priceItem(p, 'menu'); }).join('')
@@ -250,4 +293,5 @@
   initNav();
   initLightbox();
   setLang(storedLang(), false);
+  requestAnimationFrame(function () { document.body.classList.add('is-loaded'); });
 })();

@@ -1,14 +1,15 @@
 /* ==========================================================================
    TRANSLATIONS: every interface text, Georgian (default) and English.
    Content such as barbers, prices and hours lives in js/config.js.
+   "{p}" is replaced with a price, e.g. "40 ₾".
    ========================================================================== */
 window.TRANSLATIONS = {
   ka: {
     'meta.title': 'Gangster Barbershop | ბარბერშოპი საბურთალოზე, თბილისი',
     'meta.description': 'Gangster Barbershop: მამაკაცის ბარბერშოპი თბილისში, საბურთალოზე. თმის შეჭრა, წვერის ფორმირება, სტილის შექმნა. ჩაეწერე ონლაინ ან დარეკე: 558 121 611.',
     'nav.about': 'ჩვენ შესახებ',
-    'nav.crew': 'გუნდი',
-    'nav.prices': 'ფასები',
+    'nav.services': 'სერვისები',
+    'nav.team': 'გუნდი',
     'nav.gallery': 'გალერეა',
     'nav.contacts': 'კონტაქტი',
     'nav.menu': 'მენიუ',
@@ -19,6 +20,10 @@ window.TRANSLATIONS = {
 
     'hero.kicker': 'თბილისი · საბურთალო',
     'hero.lead': 'მამაკაცის ბარბერშოპი ძველი სკოლის წესებით. შემოდი როგორიც ხარ, გადი როგორც ბოსი.',
+    'hero.stat.est': 'დაარსდა',
+    'hero.stat.barbers': 'ოსტატი',
+    'hero.stat.services': 'სერვისი',
+    'hero.scroll': 'ქვემოთ',
 
     'ticker.1': 'თმის შეჭრა',
     'ticker.2': 'წვერის ფორმირება',
@@ -29,7 +34,8 @@ window.TRANSLATIONS = {
     'about.kicker': 'ოჯახის საქმე',
     'about.title': 'ძველი სკოლის კოდექსი',
     'about.p1': 'ზოგი ტრადიცია შენარჩუნებად ღირს. Gangster Barbershop ძველ წესებზეა აგებული: ბასრი სამართებელი, ცხელი პირსახოცი, მაგარი ხელის ჩამორთმევა და ვარცხნილობა, რომელიც შენზე ადრე ლაპარაკობს.',
-    'about.p2': 'ჩვენი გუნდი მკაცრად გამოიყურება: დიდი წვერები, კიდევ უფრო დიდი ტატუები. მაგრამ ჩვენი სავარძელი საბურთალოზე ყველაზე მეგობრული ადგილია. შემოდი, დალიე ყავა და ოჯახი შენზე იზრუნებს.',
+    'about.p2': 'ჩვენი გუნდი მკაცრად გამოიყურება, მაგრამ ჩვენი სავარძელი საბურთალოზე ყველაზე მეგობრული ადგილია. შემოდი, დალიე ყავა და ოჯახი შენზე იზრუნებს.',
+    'about.badge': 'დაარსდა 1918',
     'about.r1.title': 'პატივისცემა',
     'about.r1.text': 'ყველა კლიენტი ოჯახის წევრია. შენი დრო შენია, რიგში ლოდინის გარეშე.',
     'about.r2.title': 'სიზუსტე',
@@ -37,14 +43,36 @@ window.TRANSLATIONS = {
     'about.r3.title': 'ომერტა',
     'about.r3.text': 'რაც სავარძელში ითქვა, სავარძელშივე რჩება.',
 
-    'crew.kicker': 'ოჯახი',
-    'crew.title': 'ჩვენი გუნდი',
-    'crew.lead': 'ოთხი ოსტატი. თითოეულს თავისი ხელწერა აქვს.',
-    'crew.book': 'ჩაეწერე მასთან',
+    'services.kicker': 'რას ვაკეთებთ',
+    'services.title': 'სერვისები',
+    'services.lead': 'სამი ხელობა, რომელსაც ჩვენი ოჯახი ყველაზე კარგად ფლობს.',
+    'services.from': '{p}-დან',
+    'services.book': 'დაჯავშნა',
 
     'prices.kicker': 'მენიუ',
-    'prices.title': 'ფასები',
+    'prices.title': 'სრული ფასები',
     'prices.note': 'ყველა ფასი მითითებულია ლარში (₾).',
+
+    'booking.kicker': 'ონლაინ ჯავშანი',
+    'booking.title': 'ჩაეწერე ერთ წუთში',
+    'booking.s1.title': 'აირჩიე სერვისი',
+    'booking.s1.text': 'თმა, წვერი ან სრული პაკეტი.',
+    'booking.s2.title': 'აირჩიე ოსტატი და დრო',
+    'booking.s2.text': 'ნახე თავისუფალი საათები რეალურ დროში.',
+    'booking.s3.title': 'დაადასტურე',
+    'booking.s3.text': 'მიიღე დადასტურება და მოდი დროზე.',
+    'booking.alt': 'გირჩევნია დარეკვა?',
+
+    'team.kicker': 'ოჯახი',
+    'team.title': 'ჩვენი გუნდი',
+    'team.lead': 'ოთხი ოსტატი. თითოეულს თავისი ხელწერა აქვს.',
+    'team.book': 'ჩაეწერე მასთან',
+
+    'reviews.kicker': 'რას ამბობენ',
+    'reviews.title': 'შეფასებები',
+    'reviews.empty.title': 'იყავი ჩვენს სავარძელში?',
+    'reviews.empty.text': 'მოგვიყევი, როგორ იყო. დაგვიტოვე კომენტარი Instagram-ზე: საუკეთესო სიტყვები აქ გამოჩნდება.',
+    'reviews.empty.cta': 'დაგვიწერე Instagram-ზე',
 
     'quote.text': '„მამაკაცის რეპუტაცია მისი ვარცხნილობით იწყება.“',
     'quote.by': 'Gangster Barbershop · 1918',
@@ -64,14 +92,16 @@ window.TRANSLATIONS = {
     'contacts.address': 'მისამართი',
     'contacts.directions': 'მარშრუტი Google Maps-ში',
     'contacts.mapTitle': 'Gangster Barbershop რუკაზე',
+    'footer.tag': 'თმა · წვერი · სტილი',
     'footer.rights': 'ყველა უფლება დაცულია.',
+    'footer.top': 'ზემოთ',
   },
   en: {
     'meta.title': 'Gangster Barbershop | Barbershop in Saburtalo, Tbilisi',
     'meta.description': 'Gangster Barbershop: a men’s barbershop in Saburtalo, Tbilisi. Haircuts, beard shaping and style creation. Book online or call +995 558 121 611.',
     'nav.about': 'About',
-    'nav.crew': 'Crew',
-    'nav.prices': 'Prices',
+    'nav.services': 'Services',
+    'nav.team': 'Crew',
     'nav.gallery': 'Gallery',
     'nav.contacts': 'Contacts',
     'nav.menu': 'Menu',
@@ -82,6 +112,10 @@ window.TRANSLATIONS = {
 
     'hero.kicker': 'Tbilisi · Saburtalo',
     'hero.lead': 'A men’s barbershop that runs on old-school rules. Walk in as you are, walk out like the boss.',
+    'hero.stat.est': 'Established',
+    'hero.stat.barbers': 'Barbers',
+    'hero.stat.services': 'Services',
+    'hero.scroll': 'Scroll',
 
     'ticker.1': 'Haircut',
     'ticker.2': 'Beard shaping',
@@ -92,7 +126,8 @@ window.TRANSLATIONS = {
     'about.kicker': 'The family business',
     'about.title': 'The Old-School Code',
     'about.p1': 'Some traditions are worth keeping. Gangster Barbershop runs on the old rules: a sharp blade, a hot towel, a firm handshake and a cut that speaks before you do.',
-    'about.p2': 'Our crew looks tough, with big beards and bigger tattoos, but the chair is the friendliest seat in Saburtalo. Pull up, grab a coffee, and let the family take care of you.',
+    'about.p2': 'The crew looks tough, but the chair is the friendliest seat in Saburtalo. Pull up, grab a coffee, and let the family take care of you.',
+    'about.badge': 'Est. 1918',
     'about.r1.title': 'Respect',
     'about.r1.text': 'Every client is family. Your time slot is yours, with no waiting around.',
     'about.r2.title': 'Precision',
@@ -100,14 +135,36 @@ window.TRANSLATIONS = {
     'about.r3.title': 'Omertà',
     'about.r3.text': 'What’s said in the chair stays in the chair.',
 
-    'crew.kicker': 'The family',
-    'crew.title': 'The Line-Up',
-    'crew.lead': 'Four barbers, each with his own signature.',
-    'crew.book': 'Book with him',
+    'services.kicker': 'What we do',
+    'services.title': 'Services',
+    'services.lead': 'Three crafts the family does best.',
+    'services.from': 'From {p}',
+    'services.book': 'Book',
 
     'prices.kicker': 'The menu',
-    'prices.title': 'Price List',
+    'prices.title': 'Full price list',
     'prices.note': 'All prices in Georgian lari (₾).',
+
+    'booking.kicker': 'Online booking',
+    'booking.title': 'Book in under a minute',
+    'booking.s1.title': 'Pick a service',
+    'booking.s1.text': 'Haircut, beard or the full package.',
+    'booking.s2.title': 'Choose barber & time',
+    'booking.s2.text': 'See open slots in real time.',
+    'booking.s3.title': 'Confirm',
+    'booking.s3.text': 'Get your confirmation and show up on time.',
+    'booking.alt': 'Prefer to call?',
+
+    'team.kicker': 'The family',
+    'team.title': 'The Crew',
+    'team.lead': 'Four barbers, each with his own signature.',
+    'team.book': 'Book with him',
+
+    'reviews.kicker': 'Word on the street',
+    'reviews.title': 'Reviews',
+    'reviews.empty.title': 'Been in our chair?',
+    'reviews.empty.text': 'Tell us how it went. Leave a comment on Instagram: the best words end up right here.',
+    'reviews.empty.cta': 'Message us on Instagram',
 
     'quote.text': '“A man’s reputation starts with his haircut.”',
     'quote.by': 'Gangster Barbershop · 1918',
@@ -127,6 +184,8 @@ window.TRANSLATIONS = {
     'contacts.address': 'Address',
     'contacts.directions': 'Directions in Google Maps',
     'contacts.mapTitle': 'Gangster Barbershop on the map',
+    'footer.tag': 'Haircut · Beard · Style',
     'footer.rights': 'All rights reserved.',
+    'footer.top': 'Back to top',
   },
 };

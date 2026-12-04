@@ -12,15 +12,16 @@ Plain HTML, CSS and vanilla JavaScript. There is no build step: open `index.html
 index.html              page markup, SEO and Open Graph tags
 404.html                "page not found" page
 css/style.css           all styles (colors are CSS variables at the top)
-js/config.js            EDITABLE CONTENT: barbers, prices, hours, contacts, gallery
+js/config.js            EDITABLE CONTENT: services, barbers, prices, reviews, hours, contacts, gallery
 js/i18n.js              all interface text in Georgian (ka) and English (en)
 js/main.js              language switch, menu, animations, lightbox
-assets/                 logo, favicon, illustrations
-  hero-portrait.svg     big portrait at the top of the page
-  crew/barber-1..4.svg  "Line-Up" portraits (transparent background)
-  gallery/gallery-1..8.svg
-  lineup.svg            police line-up height chart behind the crew portraits
-  logo-mark.svg         round logo (fedora + moustache)
+assets/                 favicon, social preview image
+  photos/hero.jpg       big photo at the top of the page
+  photos/about.jpg      "Old-School Code" section
+  photos/quote.jpg      background behind the quote
+  photos/service-*.jpg  the 3 signature service cards
+  photos/team/team-1..4.jpg
+  photos/gallery/gallery-1..8.jpg
   favicon.svg, favicon-32.png, apple-touch-icon.png
   og-image.jpg          preview image for Instagram, Facebook and Messenger links (1200×630)
 ```
@@ -29,24 +30,26 @@ assets/                 logo, favicon, illustrations
 
 Almost everything you will want to change lives in **`js/config.js`**:
 
+- **Services:** the 3 big cards: `name`, `desc`, `priceFrom`, `duration` and `image`.
 - **Barbers:** `name`, `nickname`, `specialty` (in `ka` and `en`) and `image`.
 - **Prices:** `name`, `note` and `price` (a number in GEL; the ₾ sign is added automatically).
+- **Reviews:** paste real client reviews (`text`, `author`, `source`). While the list is empty, the section shows a "Been in our chair?" card linking to Instagram.
 - **Hours:** `days` and `time`.
 - **Gallery:** `src` and `caption`.
 - **Contacts:** booking link, phone, Instagram and address.
 
 Interface text (buttons, headings, the About story) is in **`js/i18n.js`**. Every key has a `ka` and an `en` version.
 
-### Replacing the illustrations with real photos
+### Replacing photos
 
-1. Put the photo in `assets/` (for example `assets/crew/giorgi.jpg`).
-2. In `js/config.js`, change `image: 'assets/crew/barber-1.svg'` to `image: 'assets/crew/giorgi.jpg'`.
+The easiest way: overwrite a file in `assets/photos/` with your own photo under the same name. Or put a new file there and change its path in `js/config.js` (hero, about and quote photos are in `index.html`).
 
-Recommended sizes:
+Recommended sizes (the design is black & white, so convert photos to B&W or let Claude do it):
 
-- Crew photos: portrait, 4:5 ratio, at least 800×1000 px. A photo with a cut-out (transparent) background keeps the line-up chart visible behind it.
-- Gallery photos: square, at least 800×800 px.
-- Hero portrait: `assets/hero-portrait.svg` in `index.html`. A cut-out photo (transparent PNG) of a barber works best.
+- Hero: landscape, at least 2000×1250 px.
+- Team: portrait 4:5, at least 720×900 px.
+- Services and about: portrait 4:5, at least 800×1000 px.
+- Gallery: square, at least 1000×1000 px (photo 6 is shown wide, 2:1).
 
 Compress JPGs before uploading (for example with squoosh.app) so the site stays fast on phones.
 
@@ -55,13 +58,14 @@ Compress JPGs before uploading (for example with squoosh.app) so the site stays 
 | What | Where |
 | --- | --- |
 | Barber names, nicknames and specialties (Giorgi "The Razor", Luka "The Don", Dato "The Boss", Nika "The Consigliere") | `js/config.js` → `barbers` |
-| Barber portraits (illustrations) | `assets/crew/barber-1..4.svg` |
+| Team photos (stock photos of barbers, **replace with your real team before launch**) | `assets/photos/team/` |
+| Service durations (45 / 30 / 60 min) and "from" prices | `js/config.js` → `services` |
+| Reviews (empty until you add real ones) | `js/config.js` → `reviews` |
 | All prices (40 / 25 / 60 / 35 / 25 / 30 / 30 / 50 ₾) | `js/config.js` → `prices` |
 | Opening hours (Mon–Sat 10:00–21:00, Sun 11:00–20:00) | `js/config.js` → `hours` |
-| Gallery images (8 illustrations) | `assets/gallery/` and `js/config.js` → `gallery` |
+| Gallery, hero, about, quote and service photos (Unsplash stock) | `assets/photos/` and `js/config.js` → `gallery` |
 | Kids-cut age limit ("Under 12") and the short price notes | `js/config.js` → `prices[].note` |
 | About story, the three rules and the quote | `js/i18n.js` → `about.*`, `quote.*` |
-| Hero portrait (illustration) | `assets/hero-portrait.svg` |
 | Georgian copy: ask a native speaker to proofread it | `js/i18n.js`, `js/config.js` |
 
 The address, phone number, booking link and Instagram link are the real ones.
@@ -82,4 +86,4 @@ Georgian is the default. Visitors can switch with the **ქარ / EN** buttons
 
 ## Credits
 
-All illustrations and the logo are original SVG artwork made for this site. The characters are inspired by classic gangster-era archetypes (flat-cap razor gang, the Don, the boss, the consigliere) and are not copies of any real person or TV/film character. No stock photos are used. Fonts come from Google Fonts: Anton, Inter, Playfair Display and Noto Sans Georgian.
+Photos are from [Unsplash](https://unsplash.com) and are free for commercial use under the [Unsplash License](https://unsplash.com/license), converted to black & white for this site. They are placeholders: replace them with photos of your own shop and team when you have them. Original Unsplash IDs: hero 1517832606299, about 1585747860715, quote 1519085360753, services 1622286342621 / 1532710093739 / 1599351431202, team 1598524374912 / 1622287162716 / 1567894340315 / 1593702288056, gallery 1503951914875 / 1512690459411 / 1541533848490 / 1592647420148 / 1621605815971 / 1596728325488 / 1621607512214 / 1506794778202. Fonts come from Google Fonts: Anton, Inter, Playfair Display and Noto Sans Georgian.

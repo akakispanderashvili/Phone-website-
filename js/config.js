@@ -1,11 +1,10 @@
 /* ==========================================================================
    GANGSTER BARBERSHOP: EDITABLE CONTENT
    --------------------------------------------------------------------------
-   This is the ONE file to edit for barbers, prices, hours and contacts.
-   Every text has a Georgian (ka) and an English (en) version.
-   Images live in /assets. Swap a file there or point "image" to a new photo
-   (e.g. "assets/crew/giorgi.jpg").
-   The first 4 prices are also shown in the hero (top of the page).
+   This is the ONE file to edit for services, barbers, prices, reviews,
+   hours and contacts. Every text has a Georgian (ka) and an English (en)
+   version. Photos live in /assets/photos. Replace a file there (keep the
+   name) or point "image"/"src" to a new photo.
    Items marked  PLACEHOLDER  still need real data.
    ========================================================================== */
 window.SITE_CONFIG = {
@@ -27,36 +26,34 @@ window.SITE_CONFIG = {
     { days: { ka: 'კვირა', en: 'Sunday' }, time: '11:00 – 20:00' },
   ],
 
-  /* ---- Crew (PLACEHOLDER names, nicknames and specialties) --------------- */
-  barbers: [
+  currency: '₾',
+
+  /* ---- Signature services: the 3 big photo cards (PLACEHOLDER prices) ---- */
+  services: [
     {
-      name: { ka: 'გიორგი', en: 'Giorgi' },
-      nickname: { ka: '„სამართებელი“', en: '“The Razor”' },
-      specialty: { ka: 'სკინ-ფეიდი და სამართებლით მუშაობა', en: 'Skin fades & razor work' },
-      image: 'assets/crew/barber-1.svg',
+      name: { ka: 'თმის შეჭრა', en: 'Haircut' },
+      desc: { ka: 'კონსულტაცია, შეჭრა, დაბანა და სტაილინგი. კლასიკა თუ ფეიდი, შენ ირჩევ.',
+              en: 'Consultation, cut, wash and styling. Classic or fade, your call.' },
+      priceFrom: 40, duration: { ka: '45 წთ', en: '45 min' },
+      image: 'assets/photos/service-haircut.jpg',
     },
     {
-      name: { ka: 'ლუკა', en: 'Luka' },
-      nickname: { ka: '„დონი“', en: '“The Don”' },
-      specialty: { ka: 'წვერის ფორმირება და სკულპტურა', en: 'Beard shaping & sculpting' },
-      image: 'assets/crew/barber-2.svg',
+      name: { ka: 'წვერის ფორმირება', en: 'Beard shaping' },
+      desc: { ka: 'ფორმა, კონტური სამართებლით, ცხელი პირსახოცი, ზეთი და ბალზამი.',
+              en: 'Shape, razor line-up, hot towel, oil and balm.' },
+      priceFrom: 25, duration: { ka: '30 წთ', en: '30 min' },
+      image: 'assets/photos/service-beard.jpg',
     },
     {
-      name: { ka: 'დათო', en: 'Dato' },
-      nickname: { ka: '„ბოსი“', en: '“The Boss”' },
-      specialty: { ka: 'ცხელი პირსახოცი და კლასიკური პარსვა', en: 'Hot towel & classic shaves' },
-      image: 'assets/crew/barber-3.svg',
-    },
-    {
-      name: { ka: 'ნიკა', en: 'Nika' },
-      nickname: { ka: '„კონსილიერი“', en: '“The Consigliere”' },
-      specialty: { ka: 'კლასიკური და თანამედროვე სტილი', en: 'Classic & modern styling' },
-      image: 'assets/crew/barber-4.svg',
+      name: { ka: 'სტილის შექმნა', en: 'Style creation' },
+      desc: { ka: 'ახალი იმიჯი თავიდან ბოლომდე: თმა, წვერი და რჩევები ყოველდღიური მოვლისთვის.',
+              en: 'A new look start to finish: hair, beard and advice for everyday care.' },
+      priceFrom: 50, duration: { ka: '60 წთ', en: '60 min' },
+      image: 'assets/photos/service-style.jpg',
     },
   ],
 
-  /* ---- Price list in GEL (PLACEHOLDER prices) ---------------------------- */
-  currency: '₾',
+  /* ---- Full price list in GEL (PLACEHOLDER prices) ----------------------- */
   prices: [
     { name: { ka: 'თმის შეჭრა', en: 'Haircut' },
       note: { ka: 'კონსულტაცია, დაბანა, სტაილინგი', en: 'Consultation, wash & styling' }, price: 40 },
@@ -76,15 +73,53 @@ window.SITE_CONFIG = {
       note: { ka: 'ახალი იმიჯი თავიდან ბოლომდე', en: 'A new look, start to finish' }, price: 50 },
   ],
 
-  /* ---- Gallery (replace with real photos, 1:1 works best) ---------------- */
+  /* ---- Crew (PLACEHOLDER names, nicknames, specialties AND photos) -------
+     The photos are stock images of barbers at work. Replace them with
+     photos of your own team before launch (portrait 4:5, e.g. 900x1125). */
+  barbers: [
+    {
+      name: { ka: 'გიორგი', en: 'Giorgi' },
+      nickname: { ka: '„სამართებელი“', en: '“The Razor”' },
+      specialty: { ka: 'სკინ-ფეიდი და სამართებლით მუშაობა', en: 'Skin fades & razor work' },
+      image: 'assets/photos/team/team-1.jpg',
+    },
+    {
+      name: { ka: 'ლუკა', en: 'Luka' },
+      nickname: { ka: '„დონი“', en: '“The Don”' },
+      specialty: { ka: 'წვერის ფორმირება და სკულპტურა', en: 'Beard shaping & sculpting' },
+      image: 'assets/photos/team/team-2.jpg',
+    },
+    {
+      name: { ka: 'დათო', en: 'Dato' },
+      nickname: { ka: '„ბოსი“', en: '“The Boss”' },
+      specialty: { ka: 'ტექსტურა და თანამედროვე ფორმები', en: 'Texture & modern shapes' },
+      image: 'assets/photos/team/team-3.jpg',
+    },
+    {
+      name: { ka: 'ნიკა', en: 'Nika' },
+      nickname: { ka: '„კონსილიერი“', en: '“The Consigliere”' },
+      specialty: { ka: 'კლასიკური და თანამედროვე სტილი', en: 'Classic & modern styling' },
+      image: 'assets/photos/team/team-4.jpg',
+    },
+  ],
+
+  /* ---- Reviews ------------------------------------------------------------
+     Add REAL reviews from your clients (Google, Instagram comments, etc.).
+     While this list is empty the section shows an "Been in our chair?" card
+     that sends people to Instagram. Example of one entry:
+     { text: { ka: '...', en: '...' }, author: 'Levan K.', source: 'Google' },
+  */
+  reviews: [],
+
+  /* ---- Gallery (photos 1 and 6 are shown bigger on desktop) -------------- */
   gallery: [
-    { src: 'assets/gallery/gallery-1.svg', caption: { ka: 'სავარძელი', en: 'The chair' } },
-    { src: 'assets/gallery/gallery-2.svg', caption: { ka: 'სამართებელი', en: 'The razor' } },
-    { src: 'assets/gallery/gallery-3.svg', caption: { ka: 'შლაპა და ვისკი', en: 'Fedora & whiskey' } },
-    { src: 'assets/gallery/gallery-4.svg', caption: { ka: 'კეპი', en: 'The flat cap' } },
-    { src: 'assets/gallery/gallery-5.svg', caption: { ka: 'მანქანა', en: 'The ride' } },
-    { src: 'assets/gallery/gallery-6.svg', caption: { ka: 'ფეიდი', en: 'The fade' } },
-    { src: 'assets/gallery/gallery-7.svg', caption: { ka: 'ღამის ცვლა', en: 'Night shift' } },
-    { src: 'assets/gallery/gallery-8.svg', caption: { ka: 'დრო და სიგარა', en: 'Time & cigar' } },
+    { src: 'assets/photos/gallery/gallery-1.jpg', caption: { ka: 'ცხელი პირსახოცი', en: 'Hot towel' } },
+    { src: 'assets/photos/gallery/gallery-2.jpg', caption: { ka: 'სავარძელი', en: 'The chair' } },
+    { src: 'assets/photos/gallery/gallery-3.jpg', caption: { ka: 'ფეიდი', en: 'The fade' } },
+    { src: 'assets/photos/gallery/gallery-4.jpg', caption: { ka: 'ძველი სკოლა', en: 'Old school' } },
+    { src: 'assets/photos/gallery/gallery-5.jpg', caption: { ka: 'იარაღები', en: 'The tools' } },
+    { src: 'assets/photos/gallery/gallery-6.jpg', caption: { ka: 'წვერის რიტუალი', en: 'Beard ritual' } },
+    { src: 'assets/photos/gallery/gallery-7.jpg', caption: { ka: 'ხელობა', en: 'The craft' } },
+    { src: 'assets/photos/gallery/gallery-8.jpg', caption: { ka: 'შედეგი', en: 'The result' } },
   ],
 };

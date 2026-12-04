@@ -1,8 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img"><title>Gangster Barbershop</title>
-  <circle cx="50" cy="50" r="48" fill="#1C2421"/>
-  <path d="M31 49 C30 35 37 25 50 25 C63 25 70 35 69 49 Z" fill="#EEE8DD"/>
-  <path d="M42 27 C45 32 55 32 58 27" fill="none" stroke="#1C2421" stroke-width="2.2" stroke-linecap="round"/>
-  <rect x="30.6" y="43" width="38.8" height="4" fill="#1C2421"/>
-  <path d="M16 52 C27 46 73 46 84 52 C79 57 21 57 16 52 Z" fill="#EEE8DD"/>
-  <path d="M50 66 C44 61 34 61 28 66 C24 69 20 69 18 66 C19 72 26 76 34 74 C41 72 46 70 50 70 C54 70 59 72 66 74 C74 76 81 72 82 66 C80 69 76 69 72 66 C66 61 56 61 50 66 Z" fill="#EEE8DD"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#0b0b0b"/><path fill="#f3f1ec" d="M32 12c-9.4 0-15 6.2-15 15.6v8.8C17 45.8 22.6 52 32 52c5.2 0 8.7-2 10.6-5l.6 4.2H47V31H31.5v7.2h6.7v1c0 3.7-2.2 5.8-5.9 5.8-4 0-6.1-2.6-6.1-7.6v-9.8c0-5 2.1-7.6 5.8-7.6 3.4 0 5.4 2 5.7 5.6h8.9C46.2 17.5 41 12 32 12z"/></svg>

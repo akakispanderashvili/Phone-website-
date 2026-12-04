@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Gangster Barbershop | ბარბერშოპი საბურთალოზე, თბილისი</title>
   <meta name="description" content="Gangster Barbershop: მამაკაცის ბარბერშოპი თბილისში, საბურთალოზე. თმის შეჭრა, წვერის ფორმირება, სტილის შექმნა. ჩაეწერე ონლაინ ან დარეკე: 558 121 611.">
-  <meta name="theme-color" content="#1C2421">
+  <meta name="theme-color" content="#0B0B0B">
   <link rel="canonical" href="https://akakispanderashvili.github.io/Phone-website-/">
 
   <!-- Open Graph / social -->
@@ -31,6 +31,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=Noto+Sans+Georgian:wdth,wght@62.5..100,400..900&family=Playfair+Display:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/photos/hero.jpg">
 
   <link rel="stylesheet" href="css/style.css">
 
@@ -40,10 +41,10 @@
     "@type": "BarberShop",
     "name": "Gangster Barbershop",
     "image": "https://akakispanderashvili.github.io/Phone-website-/assets/og-image.jpg",
-    "logo": "https://akakispanderashvili.github.io/Phone-website-/assets/logo-mark.svg",
     "url": "https://akakispanderashvili.github.io/Phone-website-/",
     "telephone": "+995558121611",
     "priceRange": "₾₾",
+    "foundingDate": "1918",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "Ana Kalandadze St. 5",
@@ -63,27 +64,25 @@
   <header class="nav" id="top">
     <div class="nav__inner">
       <a class="brand" href="#top" aria-label="Gangster Barbershop">
-        <img class="brand__mark" src="assets/logo-mark.svg" alt="" width="40" height="40">
-        <span class="brand__text">Gangster<small>Barbershop · 1918</small></span>
+        <span class="brand__word">Gangster</span>
+        <span class="brand__sub">Barbershop<br>Est. 1918</span>
       </a>
 
       <nav class="nav__menu" id="nav-menu" aria-label="Main">
         <a href="#about" data-i18n="nav.about">ჩვენ შესახებ</a>
-        <a href="#crew" data-i18n="nav.crew">გუნდი</a>
-        <a href="#prices" data-i18n="nav.prices">ფასები</a>
+        <a href="#services" data-i18n="nav.services">სერვისები</a>
+        <a href="#team" data-i18n="nav.team">გუნდი</a>
         <a href="#gallery" data-i18n="nav.gallery">გალერეა</a>
         <a href="#contacts" data-i18n="nav.contacts">კონტაქტი</a>
-        <a class="btn btn--copper nav__book js-book" href="https://aichatbot.ge/book/gangster-barbershop" target="_blank" rel="noopener" data-i18n="cta.book">დაჯავშნა</a>
+        <a class="btn btn--light nav__book js-book" href="https://aichatbot.ge/book/gangster-barbershop" target="_blank" rel="noopener" data-i18n="cta.book">დაჯავშნა</a>
       </nav>
 
       <div class="nav__tools">
-        <a class="nav__icon js-instagram" href="https://www.instagram.com/gangsterbarbershop.ge" target="_blank" rel="noopener" aria-label="Instagram">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-instagram"/></svg>
-        </a>
         <div class="lang" role="group" data-i18n-attr="aria-label:nav.langLabel" aria-label="ენის შეცვლა">
           <button type="button" class="lang__btn" data-lang="ka" lang="ka">ქარ</button>
           <button type="button" class="lang__btn" data-lang="en" lang="en">EN</button>
         </div>
+        <a class="btn btn--light nav__cta js-book" href="https://aichatbot.ge/book/gangster-barbershop" target="_blank" rel="noopener" data-i18n="cta.book">დაჯავშნა</a>
         <button class="burger" type="button" aria-controls="nav-menu" aria-expanded="false" data-i18n-attr="aria-label:nav.menu" aria-label="მენიუ">
           <span></span><span></span>
         </button>
@@ -94,21 +93,22 @@
   <main id="main">
     <!-- ============ HERO ============ -->
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero__inner">
-        <p class="hero__kicker"><span data-i18n="hero.kicker">თბილისი · საბურთალო</span><span class="hero__est">Est. 1918</span></p>
+      <img class="hero__bg" src="assets/photos/hero.jpg" alt="" width="2000" height="1250" fetchpriority="high">
+      <div class="hero__shade" aria-hidden="true"></div>
+      <div class="container hero__inner">
+        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span><span data-i18n="hero.kicker">თბილისი · საბურთალო</span></p>
         <h1 class="hero__title" id="hero-title">
-          <span class="hero__l1">Gangster</span>
-          <span class="hero__l2">Barbershop</span>
+          <span class="line"><span>Gangster</span></span>
+          <span class="line"><span>Barbershop</span></span>
         </h1>
-        <img class="hero__portrait" src="assets/hero-portrait.svg" alt="" width="520" height="580">
-        <div class="hero__side">
+        <div class="hero__row">
           <p class="hero__lead" data-i18n="hero.lead"></p>
           <div class="hero__actions">
-            <a class="btn btn--copper js-book" href="https://aichatbot.ge/book/gangster-barbershop" target="_blank" rel="noopener"><span data-i18n="cta.bookNow">დაჯავშნე ახლავე</span><span aria-hidden="true">→</span></a>
-            <a class="btn btn--line js-phone" href="tel:+995558121611" data-i18n="cta.call">დარეკე</a>
+            <a class="btn btn--light btn--lg js-book" href="https://aichatbot.ge/book/gangster-barbershop" target="_blank" rel="noopener"><span data-i18n="cta.bookNow">დაჯავშნე ახლავე</span><span class="btn__arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn--ghost btn--lg js-phone" href="tel:+995558121611" data-i18n="cta.call">დარეკე</a>
           </div>
-          <ul class="menu-mini" id="hero-prices"><!-- from js/config.js --></ul>
         </div>
+        <ul class="stats" id="stats"><!-- from js/config.js --></ul>
       </div>
     </section>
 
@@ -118,63 +118,102 @@
     </div>
 
     <!-- ============ ABOUT ============ -->
-    <section class="section section--light about" id="about" aria-labelledby="about-title">
-      <div class="container">
-        <div class="about__head reveal">
-          <p class="kicker" data-i18n="about.kicker"></p>
-          <h2 class="title" id="about-title" data-i18n="about.title"></h2>
-        </div>
-        <div class="about__body">
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="container about__grid">
+        <figure class="about__media reveal">
+          <img src="assets/photos/about.jpg" alt="" width="1100" height="1375" loading="lazy">
+          <figcaption class="about__badge" data-i18n="about.badge">Est. 1918</figcaption>
+        </figure>
+        <div class="about__copy">
+          <p class="kicker reveal" data-i18n="about.kicker"></p>
+          <h2 class="title reveal" id="about-title" data-i18n="about.title"></h2>
           <p class="about__lead reveal" data-i18n="about.p1"></p>
           <p class="about__text reveal" data-i18n="about.p2"></p>
+          <ol class="rules">
+            <li class="rule reveal"><span class="rule__no">01</span><div><h3 data-i18n="about.r1.title"></h3><p data-i18n="about.r1.text"></p></div></li>
+            <li class="rule reveal" style="--d:80ms"><span class="rule__no">02</span><div><h3 data-i18n="about.r2.title"></h3><p data-i18n="about.r2.text"></p></div></li>
+            <li class="rule reveal" style="--d:160ms"><span class="rule__no">03</span><div><h3 data-i18n="about.r3.title"></h3><p data-i18n="about.r3.text"></p></div></li>
+          </ol>
         </div>
-        <ol class="rules">
-          <li class="rule reveal"><span class="rule__no">01</span><h3 data-i18n="about.r1.title"></h3><p data-i18n="about.r1.text"></p></li>
-          <li class="rule reveal" style="--d:100ms"><span class="rule__no">02</span><h3 data-i18n="about.r2.title"></h3><p data-i18n="about.r2.text"></p></li>
-          <li class="rule reveal" style="--d:200ms"><span class="rule__no">03</span><h3 data-i18n="about.r3.title"></h3><p data-i18n="about.r3.text"></p></li>
+      </div>
+    </section>
+
+    <!-- ============ SERVICES ============ -->
+    <section class="section services" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <header class="head reveal">
+          <div>
+            <p class="kicker" data-i18n="services.kicker"></p>
+            <h2 class="title" id="services-title" data-i18n="services.title"></h2>
+          </div>
+          <p class="head__lead" data-i18n="services.lead"></p>
+        </header>
+        <div class="services__grid" id="services-grid"><!-- from js/config.js --></div>
+
+        <div class="prices" id="prices">
+          <header class="prices__head reveal">
+            <h3 class="prices__title" data-i18n="prices.title"></h3>
+            <p class="prices__note" data-i18n="prices.note"></p>
+          </header>
+          <ul class="menu" id="price-list"><!-- from js/config.js --></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BOOKING ============ -->
+    <section class="section booking" id="booking" aria-labelledby="booking-title">
+      <div class="container">
+        <header class="booking__head reveal">
+          <p class="kicker" data-i18n="booking.kicker"></p>
+          <h2 class="title" id="booking-title" data-i18n="booking.title"></h2>
+        </header>
+        <ol class="steps">
+          <li class="step reveal"><span class="step__no">01</span><h3 data-i18n="booking.s1.title"></h3><p data-i18n="booking.s1.text"></p></li>
+          <li class="step reveal" style="--d:90ms"><span class="step__no">02</span><h3 data-i18n="booking.s2.title"></h3><p data-i18n="booking.s2.text"></p></li>
+          <li class="step reveal" style="--d:180ms"><span class="step__no">03</span><h3 data-i18n="booking.s3.title"></h3><p data-i18n="booking.s3.text"></p></li>
         </ol>
-      </div>
-    </section>
-
-    <!-- ============ CREW ============ -->
-    <section class="section crew" id="crew" aria-labelledby="crew-title">
-      <div class="container">
-        <header class="head reveal">
-          <div>
-            <p class="kicker" data-i18n="crew.kicker"></p>
-            <h2 class="title" id="crew-title" data-i18n="crew.title"></h2>
-          </div>
-          <p class="head__lead" data-i18n="crew.lead"></p>
-        </header>
-        <div class="crew__grid" id="crew-grid"><!-- from js/config.js --></div>
-      </div>
-    </section>
-
-    <!-- ============ PRICES ============ -->
-    <section class="section section--light prices" id="prices" aria-labelledby="prices-title">
-      <div class="container">
-        <header class="head reveal">
-          <div>
-            <p class="kicker" data-i18n="prices.kicker"></p>
-            <h2 class="title" id="prices-title" data-i18n="prices.title"></h2>
-          </div>
-          <p class="head__lead" data-i18n="prices.note"></p>
-        </header>
-        <ul class="menu" id="price-list"><!-- from js/config.js --></ul>
-        <div class="prices__cta reveal">
-          <a class="btn btn--copper btn--lg js-book" href="https://aichatbot.ge/book/gangster-barbershop" target="_blank" rel="noopener"><span data-i18n="cta.bookNow">დაჯავშნე ახლავე</span><span aria-hidden="true">→</span></a>
+        <div class="booking__cta reveal">
+          <a class="btn btn--light btn--lg js-book" href="https://aichatbot.ge/book/gangster-barbershop" target="_blank" rel="noopener"><span data-i18n="cta.bookNow">დაჯავშნე ახლავე</span><span class="btn__arrow" aria-hidden="true">→</span></a>
+          <p class="booking__alt"><span data-i18n="booking.alt"></span> <a class="js-phone js-phone-text" href="tel:+995558121611">+995 558 121 611</a></p>
         </div>
+      </div>
+    </section>
+
+    <!-- ============ TEAM ============ -->
+    <section class="section team" id="team" aria-labelledby="team-title">
+      <div class="container">
+        <header class="head reveal">
+          <div>
+            <p class="kicker" data-i18n="team.kicker"></p>
+            <h2 class="title" id="team-title" data-i18n="team.title"></h2>
+          </div>
+          <p class="head__lead" data-i18n="team.lead"></p>
+        </header>
+        <div class="team__grid" id="team-grid"><!-- from js/config.js --></div>
       </div>
     </section>
 
     <!-- ============ QUOTE ============ -->
     <section class="quote" aria-label="Quote">
-      <div class="container reveal">
-        <img class="quote__mark" src="assets/logo-mark.svg" alt="" width="56" height="56">
+      <img class="quote__bg" src="assets/photos/quote.jpg" alt="" width="1800" height="1100" loading="lazy">
+      <div class="container quote__inner reveal">
         <blockquote>
           <p data-i18n="quote.text"></p>
           <footer data-i18n="quote.by"></footer>
         </blockquote>
+      </div>
+    </section>
+
+    <!-- ============ REVIEWS ============ -->
+    <section class="section reviews" id="reviews" aria-labelledby="reviews-title">
+      <div class="container">
+        <header class="head reveal">
+          <div>
+            <p class="kicker" data-i18n="reviews.kicker"></p>
+            <h2 class="title" id="reviews-title" data-i18n="reviews.title"></h2>
+          </div>
+        </header>
+        <div class="reviews__grid" id="reviews-grid"><!-- from js/config.js --></div>
       </div>
     </section>
 
@@ -197,36 +236,30 @@
 
     <!-- ============ CONTACTS ============ -->
     <section class="section contacts" id="contacts" aria-labelledby="contacts-title">
-      <div class="container">
-        <header class="head reveal">
-          <div>
-            <p class="kicker" data-i18n="contacts.kicker"></p>
-            <h2 class="title" id="contacts-title" data-i18n="contacts.title"></h2>
-          </div>
-          <a class="btn btn--copper js-book" href="https://aichatbot.ge/book/gangster-barbershop" target="_blank" rel="noopener"><span data-i18n="cta.bookNow">დაჯავშნე ახლავე</span><span aria-hidden="true">→</span></a>
-        </header>
-        <ul class="info">
-          <li class="reveal">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"/></svg>
-            <h3 data-i18n="contacts.hours"></h3>
-            <dl class="hours" id="hours"></dl>
-          </li>
-          <li class="reveal" style="--d:80ms">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg>
-            <h3 data-i18n="contacts.phone"></h3>
-            <a class="info__link js-phone js-phone-text" href="tel:+995558121611">+995 558 121 611</a>
-          </li>
-          <li class="reveal" style="--d:160ms">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg>
-            <h3 data-i18n="contacts.address"></h3>
-            <a class="info__link js-directions" id="address" href="https://www.google.com/maps/search/?api=1&amp;query=Ana%20Kalandadze%20St%205%2C%20Tbilisi" target="_blank" rel="noopener">თბილისი, საბურთალო, ანა კალანდაძის ქ. 5</a>
-          </li>
-          <li class="reveal" style="--d:240ms">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-instagram"/></svg>
-            <h3>Instagram</h3>
-            <a class="info__link js-instagram js-ig-text" href="https://www.instagram.com/gangsterbarbershop.ge" target="_blank" rel="noopener">@gangsterbarbershop.ge</a>
-          </li>
-        </ul>
+      <div class="container contacts__grid">
+        <div class="contacts__copy">
+          <p class="kicker reveal" data-i18n="contacts.kicker"></p>
+          <h2 class="title reveal" id="contacts-title" data-i18n="contacts.title"></h2>
+          <ul class="info">
+            <li class="reveal">
+              <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="contacts.address"></span></h3>
+              <a class="info__link js-directions" id="address" href="https://www.google.com/maps/search/?api=1&amp;query=Ana%20Kalandadze%20St%205%2C%20Tbilisi" target="_blank" rel="noopener">თბილისი, საბურთალო, ანა კალანდაძის ქ. 5</a>
+            </li>
+            <li class="reveal">
+              <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg><span data-i18n="contacts.phone"></span></h3>
+              <a class="info__link js-phone js-phone-text" href="tel:+995558121611">+995 558 121 611</a>
+            </li>
+            <li class="reveal">
+              <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"/></svg><span data-i18n="contacts.hours"></span></h3>
+              <dl class="hours" id="hours"></dl>
+            </li>
+            <li class="reveal">
+              <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-instagram"/></svg><span>Instagram</span></h3>
+              <a class="info__link js-instagram js-ig-text" href="https://www.instagram.com/gangsterbarbershop.ge" target="_blank" rel="noopener">@gangsterbarbershop.ge</a>
+            </li>
+          </ul>
+          <a class="btn btn--light btn--lg js-book reveal" href="https://aichatbot.ge/book/gangster-barbershop" target="_blank" rel="noopener"><span data-i18n="cta.bookNow">დაჯავშნე ახლავე</span><span class="btn__arrow" aria-hidden="true">→</span></a>
+        </div>
         <div class="map reveal">
           <iframe id="map" title="Gangster Barbershop" data-i18n-attr="title:contacts.mapTitle" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
             src="https://maps.google.com/maps?q=Ana%20Kalandadze%20St%205%2C%20Tbilisi&amp;z=16&amp;output=embed"></iframe>
@@ -238,19 +271,22 @@
 
   <!-- ============ FOOTER ============ -->
   <footer class="footer">
-    <div class="container footer__inner">
-      <p class="footer__word">Gangster</p>
+    <div class="container">
+      <p class="footer__word" aria-hidden="true">Gangster</p>
       <div class="footer__row">
-        <a class="brand" href="#top" aria-label="Gangster Barbershop">
-          <img class="brand__mark" src="assets/logo-mark.svg" alt="" width="40" height="40" loading="lazy">
-          <span class="brand__text">Gangster<small>Barbershop · 1918</small></span>
-        </a>
-        <p class="footer__tag">Haircut · Beard · Style</p>
-        <a class="nav__icon js-instagram" href="https://www.instagram.com/gangsterbarbershop.ge" target="_blank" rel="noopener" aria-label="Instagram">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-instagram"/></svg>
-        </a>
+        <p class="footer__tag" data-i18n="footer.tag">Haircut · Beard · Style</p>
+        <nav class="footer__links" aria-label="Footer">
+          <a href="#services" data-i18n="nav.services"></a>
+          <a href="#team" data-i18n="nav.team"></a>
+          <a href="#gallery" data-i18n="nav.gallery"></a>
+          <a href="#contacts" data-i18n="nav.contacts"></a>
+          <a class="js-instagram" href="https://www.instagram.com/gangsterbarbershop.ge" target="_blank" rel="noopener">Instagram</a>
+        </nav>
       </div>
-      <p class="footer__copy">© <span id="year">2026</span> Gangster Barbershop. <span data-i18n="footer.rights"></span></p>
+      <div class="footer__bottom">
+        <p>© <span id="year">2026</span> Gangster Barbershop. <span data-i18n="footer.rights"></span></p>
+        <a href="#top" class="footer__top"><span data-i18n="footer.top"></span> ↑</a>
+      </div>
     </div>
   </footer>
 
