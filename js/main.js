@@ -67,13 +67,6 @@
   };
 
   function renderDynamic() {
-    // Hero stats
-    $('#stats').innerHTML = [
-      ['1918', t('hero.stat.est')],
-      [two(C.barbers.length), t('hero.stat.barbers')],
-      [two(C.prices.length), t('hero.stat.services')],
-    ].map(function (s) { return '<li><b>' + esc(s[0]) + '</b><span>' + esc(s[1]) + '</span></li>'; }).join('');
-
     // Ticker (duplicated for a seamless loop)
     var words = [1, 2, 3, 4, 5].map(function (n) { return '<span>' + esc(t('ticker.' + n)) + '</span><i>✦</i>'; }).join('');
     $('#ticker').innerHTML = '<div>' + words + words + '</div><div>' + words + words + '</div>';

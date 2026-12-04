@@ -7,7 +7,6 @@ window.TRANSLATIONS = {
   ka: {
     'meta.title': 'Gangster Barbershop | ბარბერშოპი საბურთალოზე, თბილისი',
     'meta.description': 'Gangster Barbershop: მამაკაცის ბარბერშოპი თბილისში, საბურთალოზე. თმის შეჭრა, წვერის ფორმირება, სტილის შექმნა. ჩაეწერე ონლაინ ან დარეკე: 558 121 611.',
-    'nav.about': 'ჩვენ შესახებ',
     'nav.services': 'სერვისები',
     'nav.team': 'გუნდი',
     'nav.gallery': 'გალერეა',
@@ -20,9 +19,6 @@ window.TRANSLATIONS = {
 
     'hero.kicker': 'თბილისი · საბურთალო',
     'hero.lead': 'მამაკაცის ბარბერშოპი ძველი სკოლის წესებით. შემოდი როგორიც ხარ, გადი როგორც ბოსი.',
-    'hero.stat.est': 'დაარსდა',
-    'hero.stat.barbers': 'ოსტატი',
-    'hero.stat.services': 'სერვისი',
     'hero.scroll': 'ქვემოთ',
 
     'ticker.1': 'თმის შეჭრა',
@@ -30,18 +26,6 @@ window.TRANSLATIONS = {
     'ticker.3': 'სტილის შექმნა',
     'ticker.4': 'ცხელი პირსახოცი',
     'ticker.5': 'ოჯახის საქმე',
-
-    'about.kicker': 'ოჯახის საქმე',
-    'about.title': 'ძველი სკოლის კოდექსი',
-    'about.p1': 'ზოგი ტრადიცია შენარჩუნებად ღირს. Gangster Barbershop ძველ წესებზეა აგებული: ბასრი სამართებელი, ცხელი პირსახოცი, მაგარი ხელის ჩამორთმევა და ვარცხნილობა, რომელიც შენზე ადრე ლაპარაკობს.',
-    'about.p2': 'ჩვენი გუნდი მკაცრად გამოიყურება, მაგრამ ჩვენი სავარძელი საბურთალოზე ყველაზე მეგობრული ადგილია. შემოდი, დალიე ყავა და ოჯახი შენზე იზრუნებს.',
-    'about.badge': 'დაარსდა 1918',
-    'about.r1.title': 'პატივისცემა',
-    'about.r1.text': 'ყველა კლიენტი ოჯახის წევრია. შენი დრო შენია, რიგში ლოდინის გარეშე.',
-    'about.r2.title': 'სიზუსტე',
-    'about.r2.text': 'ყოველი ხაზი და ყოველი ფეიდი ხელით, აჩქარების გარეშე.',
-    'about.r3.title': 'ომერტა',
-    'about.r3.text': 'რაც სავარძელში ითქვა, სავარძელშივე რჩება.',
 
     'services.kicker': 'რას ვაკეთებთ',
     'services.title': 'სერვისები',
@@ -99,7 +83,6 @@ window.TRANSLATIONS = {
   en: {
     'meta.title': 'Gangster Barbershop | Barbershop in Saburtalo, Tbilisi',
     'meta.description': 'Gangster Barbershop: a men’s barbershop in Saburtalo, Tbilisi. Haircuts, beard shaping and style creation. Book online or call +995 558 121 611.',
-    'nav.about': 'About',
     'nav.services': 'Services',
     'nav.team': 'Crew',
     'nav.gallery': 'Gallery',
@@ -112,9 +95,6 @@ window.TRANSLATIONS = {
 
     'hero.kicker': 'Tbilisi · Saburtalo',
     'hero.lead': 'A men’s barbershop that runs on old-school rules. Walk in as you are, walk out like the boss.',
-    'hero.stat.est': 'Established',
-    'hero.stat.barbers': 'Barbers',
-    'hero.stat.services': 'Services',
     'hero.scroll': 'Scroll',
 
     'ticker.1': 'Haircut',
@@ -122,18 +102,6 @@ window.TRANSLATIONS = {
     'ticker.3': 'Style creation',
     'ticker.4': 'Hot towel shave',
     'ticker.5': 'Family business',
-
-    'about.kicker': 'The family business',
-    'about.title': 'The Old-School Code',
-    'about.p1': 'Some traditions are worth keeping. Gangster Barbershop runs on the old rules: a sharp blade, a hot towel, a firm handshake and a cut that speaks before you do.',
-    'about.p2': 'The crew looks tough, but the chair is the friendliest seat in Saburtalo. Pull up, grab a coffee, and let the family take care of you.',
-    'about.badge': 'Est. 1918',
-    'about.r1.title': 'Respect',
-    'about.r1.text': 'Every client is family. Your time slot is yours, with no waiting around.',
-    'about.r2.title': 'Precision',
-    'about.r2.text': 'Every line and every fade is done by hand, never rushed.',
-    'about.r3.title': 'Omertà',
-    'about.r3.text': 'What’s said in the chair stays in the chair.',
 
     'services.kicker': 'What we do',
     'services.title': 'Services',
