@@ -46,14 +46,7 @@ window.TRANSLATIONS = {
     'team.lead': 'სამი ოსტატი. თითოეულს თავისი ხელწერა აქვს.',
     'team.book': 'ჩაეწერე მასთან',
 
-    'reviews.kicker': 'რას ამბობენ',
-    'reviews.title': 'შეფასებები',
-    'reviews.empty.title': 'იყავი ჩვენს სავარძელში?',
-    'reviews.empty.text': 'მოგვიყევი, როგორ იყო. დაგვიტოვე კომენტარი Instagram-ზე: საუკეთესო სიტყვები აქ გამოჩნდება.',
-    'reviews.empty.cta': 'დაგვიწერე Instagram-ზე',
 
-    'quote.text': '„მამაკაცის რეპუტაცია მისი ვარცხნილობით იწყება.“',
-    'quote.by': 'Gangster Barbershop · 1918',
 
     'gallery.kicker': 'სალონის შიგნით',
     'gallery.title': 'გალერეა',
@@ -116,14 +109,7 @@ window.TRANSLATIONS = {
     'team.lead': 'Three barbers, each with his own signature.',
     'team.book': 'Book with him',
 
-    'reviews.kicker': 'Word on the street',
-    'reviews.title': 'Reviews',
-    'reviews.empty.title': 'Been in our chair?',
-    'reviews.empty.text': 'Tell us how it went. Leave a comment on Instagram: the best words end up right here.',
-    'reviews.empty.cta': 'Message us on Instagram',
 
-    'quote.text': '“A man’s reputation starts with his haircut.”',
-    'quote.by': 'Gangster Barbershop · 1918',
 
     'gallery.kicker': 'Inside the shop',
     'gallery.title': 'Gallery',

@@ -1,7 +1,7 @@
 /* ==========================================================================
    GANGSTER BARBERSHOP: EDITABLE CONTENT
    --------------------------------------------------------------------------
-   This is the ONE file to edit for services, barbers, prices, reviews,
+   This is the ONE file to edit for services, barbers, prices,
    hours and contacts. Every text has a Georgian (ka) and an English (en)
    version. Photos live in /assets/photos. Replace a file there (keep the
    name) or point "image"/"src" to a new photo.
@@ -96,14 +96,6 @@ window.SITE_CONFIG = {
       image: 'assets/photos/team/rolandi.jpg',
     },
   ],
-
-  /* ---- Reviews ------------------------------------------------------------
-     Add REAL reviews from your clients (Google, Instagram comments, etc.).
-     While this list is empty the section shows an "Been in our chair?" card
-     that sends people to Instagram. Example of one entry:
-     { text: { ka: '...', en: '...' }, author: 'Levan K.', source: 'Google' },
-  */
-  reviews: [],
 
   /* ---- Gallery (photos 1 and 6 are shown bigger on desktop) -------------- */
   gallery: [

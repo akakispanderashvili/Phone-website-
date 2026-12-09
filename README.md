@@ -12,12 +12,11 @@ Plain HTML, CSS and vanilla JavaScript. There is no build step: open `index.html
 index.html              page markup, SEO and Open Graph tags
 404.html                "page not found" page
 css/style.css           all styles (colors are CSS variables at the top)
-js/config.js            EDITABLE CONTENT: services, barbers, prices, reviews, hours, contacts, gallery
+js/config.js            EDITABLE CONTENT: services, barbers, prices, hours, contacts, gallery
 js/i18n.js              all interface text in Georgian (ka) and English (en)
 js/main.js              language switch, menu, animations, lightbox
 assets/                 favicon, social preview image
   photos/hero.jpg       big photo at the top of the page
-  photos/quote.jpg      background behind the quote
   photos/service-*.jpg  the 3 signature service cards
   photos/team/          temuri.jpg, tengo.jpg, rolandi.jpg
   photos/gallery/gallery-1..8.jpg
@@ -32,7 +31,6 @@ Almost everything you will want to change lives in **`js/config.js`**:
 - **Services:** the 3 big cards: `name`, `desc`, `priceFrom`, `duration` and `image`.
 - **Barbers:** `name`, `nickname`, `specialty` (in `ka` and `en`) and `image`.
 - **Prices:** `name`, `note` and `price` (a number in GEL; the ₾ sign is added automatically).
-- **Reviews:** paste real client reviews (`text`, `author`, `source`). While the list is empty, the section shows a "Been in our chair?" card linking to Instagram.
 - **Hours:** `days` and `time`.
 - **Gallery:** `src` and `caption`.
 - **Contacts:** booking link, phone, Instagram and address.
@@ -41,7 +39,7 @@ Interface text (buttons, headings, the About story) is in **`js/i18n.js`**. Ever
 
 ### Replacing photos
 
-The easiest way: overwrite a file in `assets/photos/` with your own photo under the same name. Or put a new file there and change its path in `js/config.js` (hero and quote photos are in `index.html`).
+The easiest way: overwrite a file in `assets/photos/` with your own photo under the same name. Or put a new file there and change its path in `js/config.js` (the hero photo is in `index.html`).
 
 Recommended sizes (the design is black & white, so convert photos to B&W or let Claude do it):
 
@@ -58,12 +56,10 @@ Compress JPGs before uploading (for example with squoosh.app) so the site stays 
 | --- | --- |
 | Barber specialties (currently just "Barber") and optional nicknames | `js/config.js` → `barbers` |
 | Service durations (45 / 30 / 60 min) and "from" prices | `js/config.js` → `services` |
-| Reviews (empty until you add real ones) | `js/config.js` → `reviews` |
 | All prices (40 / 25 / 60 / 35 / 25 / 30 / 30 / 50 ₾) | `js/config.js` → `prices` |
 | Opening hours (Mon–Sat 10:00–21:00, Sun 11:00–20:00) | `js/config.js` → `hours` |
-| Gallery, hero, quote and service photos (Unsplash stock) | `assets/photos/` and `js/config.js` → `gallery` |
+| Gallery, hero and service photos (Unsplash stock) | `assets/photos/` and `js/config.js` → `gallery` |
 | Kids-cut age limit ("Under 12") and the short price notes | `js/config.js` → `prices[].note` |
-| The quote | `js/i18n.js` → `quote.*` |
 | Georgian copy: ask a native speaker to proofread it | `js/i18n.js`, `js/config.js` |
 
 The address, phone number, booking link and Instagram link are the real ones.
@@ -84,4 +80,4 @@ Georgian is the default. Visitors can switch with the **ქარ / EN** buttons
 
 ## Credits
 
-Photos are from [Unsplash](https://unsplash.com) and are free for commercial use under the [Unsplash License](https://unsplash.com/license), converted to black & white for this site. They are placeholders: replace them with photos of your own shop when you have them. The team photos are the shop's own. Original Unsplash IDs: hero 1517832606299, quote 1519085360753, services 1622286342621 / 1532710093739 / 1599351431202, gallery 1503951914875 / 1512690459411 / 1541533848490 / 1592647420148 / 1621605815971 / 1596728325488 / 1621607512214 / 1506794778202. Fonts come from Google Fonts: Anton, Inter, Playfair Display and Noto Sans Georgian.
+Photos are from [Unsplash](https://unsplash.com) and are free for commercial use under the [Unsplash License](https://unsplash.com/license), converted to black & white for this site. They are placeholders: replace them with photos of your own shop when you have them. The team photos are the shop's own. Original Unsplash IDs: hero 1517832606299, services 1622286342621 / 1532710093739 / 1599351431202, gallery 1503951914875 / 1512690459411 / 1541533848490 / 1592647420148 / 1621605815971 / 1596728325488 / 1621607512214 / 1506794778202. Fonts come from Google Fonts: Anton, Inter, Playfair Display and Noto Sans Georgian.

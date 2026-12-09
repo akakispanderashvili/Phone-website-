@@ -99,24 +99,6 @@
         '</article>';
     }).join('');
 
-    // Reviews (only real ones from config; otherwise an invitation card)
-    var reviews = C.reviews || [];
-    el('#reviews-grid').innerHTML = reviews.length
-      ? reviews.map(function (r, i) {
-          return '<figure class="review reveal" style="--d:' + (i % 3) * 90 + 'ms">' +
-            '<span class="review__mark" aria-hidden="true">“</span>' +
-            '<blockquote>' + esc(pick(r.text)) + '</blockquote>' +
-            '<figcaption><b>' + esc(r.author) + '</b>' + (r.source ? '<span>' + esc(r.source) + '</span>' : '') + '</figcaption>' +
-            '</figure>';
-        }).join('')
-      : '<div class="review review--empty reveal">' +
-          '<span class="review__mark" aria-hidden="true">“</span>' +
-          '<div><h3>' + esc(t('reviews.empty.title')) + '</h3>' +
-          '<p>' + esc(t('reviews.empty.text')) + '</p></div>' +
-          '<a class="btn btn--light" href="' + esc(C.instagram) + '" target="_blank" rel="noopener">' + esc(t('reviews.empty.cta')) + ' <span aria-hidden="true">→</span></a>' +
-        '</div>';
-    el('#reviews-grid').classList.toggle('is-empty', !reviews.length);
-
     // Full price list
     el('#price-list').innerHTML = C.prices.map(function (p) { return priceItem(p, 'menu'); }).join('')
       .replace(/<li class="menu__item">/g, '<li class="menu__item reveal">');

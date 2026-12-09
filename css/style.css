@@ -68,8 +68,7 @@ html[lang="ka"] .service__name,
 html[lang="ka"] .member__name,
 html[lang="ka"] .prices__title,
 html[lang="ka"] .step h3,
-html[lang="ka"] .rule h3,
-html[lang="ka"] .review--empty h3 {
+html[lang="ka"] .rule h3 {
   font-family: 'Noto Sans Georgian', var(--display);
   font-stretch: 62.5%; font-weight: 800; letter-spacing: 0;
 }
@@ -81,7 +80,7 @@ html[lang="ka"] .title { font-size: clamp(38px, 6.2vw, 92px); line-height: 1; }
 /* Georgian has no capitals: wide tracking looks broken, keep it tight */
 html[lang="ka"] .kicker, html[lang="ka"] .btn, html[lang="ka"] .link-arrow, html[lang="ka"] .hero__kicker,
 html[lang="ka"] .nav__menu a, html[lang="ka"] .service__time, html[lang="ka"] .info h3,
-html[lang="ka"] .member__book, html[lang="ka"] .fab, html[lang="ka"] .map__link, html[lang="ka"] .gallery__cap, html[lang="ka"] .quote footer, html[lang="ka"] .footer__tag, html[lang="ka"] .lightbox figcaption { letter-spacing: .02em; }
+html[lang="ka"] .member__book, html[lang="ka"] .fab, html[lang="ka"] .map__link, html[lang="ka"] .gallery__cap, html[lang="ka"] .footer__tag, html[lang="ka"] .lightbox figcaption { letter-spacing: .02em; }
 
 /* ---------- Buttons ---------- */
 .btn {
@@ -259,34 +258,13 @@ html[lang="ka"] .member__nick { font: 500 14px/1.3 'Noto Sans Georgian', var(--b
 .member__name { font: 400 clamp(30px, 3vw, 40px)/1.05 var(--display); text-transform: uppercase; margin: 4px 0 6px; }
 .member__spec { color: var(--dim); font-size: 14px; }
 
-/* Quote */
-.quote { position: relative; isolation: isolate; overflow: hidden; padding: clamp(110px, 16vw, 220px) 0; text-align: center; }
-.quote__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; z-index: -2; }
-.quote::before { content: ''; position: absolute; inset: 0; z-index: -1; background: rgba(11,11,11,.72); }
-.quote blockquote p { font: italic 400 clamp(30px, 4.6vw, 64px)/1.15 var(--serif); max-width: 980px; margin: 0 auto; }
-html[lang="ka"] .quote blockquote p { font: 700 clamp(26px, 3.6vw, 48px)/1.3 'Noto Sans Georgian', var(--body); font-stretch: 75%; }
-.quote footer { margin-top: 28px; font: 500 12px/1 var(--body); letter-spacing: .24em; text-transform: uppercase; color: var(--muted); }
-
-/* Reviews */
-.reviews { background: var(--bg-2); }
-.reviews__grid { display: grid; gap: 20px; }
-@media (min-width: 860px) { .reviews__grid:not(.is-empty) { grid-template-columns: repeat(3, 1fr); } }
-.review { position: relative; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 36px 32px 30px; }
-.review__mark { display: block; font: 400 90px/.6 var(--serif); color: var(--dim); height: 40px; }
-.review blockquote { font-size: 17px; margin: 12px 0 24px; }
-.review figcaption { display: flex; justify-content: space-between; gap: 12px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 14px; }
-.review figcaption span { color: var(--dim); }
-.review--empty { display: grid; gap: 16px; justify-items: start; padding: clamp(36px, 5vw, 64px); }
-@media (min-width: 860px) { .review--empty { grid-template-columns: auto 1fr auto; align-items: center; gap: 24px 56px; } .review--empty .review__mark { height: 70px; font-size: 140px; line-height: .9; } }
-.review--empty h3 { font: 400 clamp(30px, 3.4vw, 46px)/1 var(--display); text-transform: uppercase; }
-.review--empty p { color: var(--muted); max-width: 520px; margin-top: 10px; }
-
 /* Gallery */
 .gallery__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
 @media (min-width: 860px) {
   .gallery__grid { grid-template-columns: repeat(4, 1fr); gap: 14px; }
   .gallery__item:nth-child(1) { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
   .gallery__item:nth-child(6) { grid-column: span 2; aspect-ratio: auto; }
+  .gallery__item:nth-child(1) img, .gallery__item:nth-child(6) img { position: absolute; inset: 0; }
 }
 .gallery__item { position: relative; overflow: hidden; border-radius: var(--radius); aspect-ratio: 1; background: var(--bg-3); text-align: left; }
 .gallery__item img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease), opacity .4s; }
