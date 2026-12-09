@@ -19,7 +19,7 @@ assets/                 favicon, social preview image
   photos/hero.jpg       big photo at the top of the page
   photos/quote.jpg      background behind the quote
   photos/service-*.jpg  the 3 signature service cards
-  photos/team/team-1..4.jpg
+  photos/team/          temuri.jpg, tengo.jpg, rolandi.jpg
   photos/gallery/gallery-1..8.jpg
   favicon.svg, favicon-32.png, apple-touch-icon.png
   og-image.jpg          preview image for Instagram, Facebook and Messenger links (1200×630)
@@ -56,8 +56,7 @@ Compress JPGs before uploading (for example with squoosh.app) so the site stays 
 
 | What | Where |
 | --- | --- |
-| Barber names, nicknames and specialties (Giorgi "The Razor", Luka "The Don", Dato "The Boss", Nika "The Consigliere") | `js/config.js` → `barbers` |
-| Team photos (stock photos of barbers, **replace with your real team before launch**) | `assets/photos/team/` |
+| Barber specialties (currently just "Barber") and optional nicknames | `js/config.js` → `barbers` |
 | Service durations (45 / 30 / 60 min) and "from" prices | `js/config.js` → `services` |
 | Reviews (empty until you add real ones) | `js/config.js` → `reviews` |
 | All prices (40 / 25 / 60 / 35 / 25 / 30 / 30 / 50 ₾) | `js/config.js` → `prices` |
@@ -85,4 +84,4 @@ Georgian is the default. Visitors can switch with the **ქარ / EN** buttons
 
 ## Credits
 
-Photos are from [Unsplash](https://unsplash.com) and are free for commercial use under the [Unsplash License](https://unsplash.com/license), converted to black & white for this site. They are placeholders: replace them with photos of your own shop and team when you have them. Original Unsplash IDs: hero 1517832606299, quote 1519085360753, services 1622286342621 / 1532710093739 / 1599351431202, team 1598524374912 / 1622287162716 / 1567894340315 / 1593702288056, gallery 1503951914875 / 1512690459411 / 1541533848490 / 1592647420148 / 1621605815971 / 1596728325488 / 1621607512214 / 1506794778202. Fonts come from Google Fonts: Anton, Inter, Playfair Display and Noto Sans Georgian.
+Photos are from [Unsplash](https://unsplash.com) and are free for commercial use under the [Unsplash License](https://unsplash.com/license), converted to black & white for this site. They are placeholders: replace them with photos of your own shop when you have them. The team photos are the shop's own. Original Unsplash IDs: hero 1517832606299, quote 1519085360753, services 1622286342621 / 1532710093739 / 1599351431202, gallery 1503951914875 / 1512690459411 / 1541533848490 / 1592647420148 / 1621605815971 / 1596728325488 / 1621607512214 / 1506794778202. Fonts come from Google Fonts: Anton, Inter, Playfair Display and Noto Sans Georgian.

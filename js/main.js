@@ -89,11 +89,11 @@
       var name = pick(b.name), nick = pick(b.nickname);
       return '<article class="member reveal" style="--d:' + (i * 90) + 'ms">' +
         '<div class="member__photo">' +
-          '<img src="' + esc(b.image) + '" alt="' + esc(name + ' ' + nick) + '" loading="lazy" width="720" height="900">' +
+          '<img src="' + esc(b.image) + '" alt="' + esc(name) + '" loading="lazy" width="720" height="900">' +
           '<span class="member__no">' + two(i + 1) + '</span>' +
           bookLink('member__book', t('team.book')) +
         '</div>' +
-        '<p class="member__nick">' + esc(nick) + '</p>' +
+        (nick ? '<p class="member__nick">' + esc(nick) + '</p>' : '') +
         '<h3 class="member__name">' + esc(name) + '</h3>' +
         '<p class="member__spec">' + esc(pick(b.specialty)) + '</p>' +
         '</article>';

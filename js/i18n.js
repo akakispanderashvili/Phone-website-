@@ -43,7 +43,7 @@ window.TRANSLATIONS = {
 
     'team.kicker': 'ოჯახი',
     'team.title': 'ჩვენი გუნდი',
-    'team.lead': 'ოთხი ოსტატი. თითოეულს თავისი ხელწერა აქვს.',
+    'team.lead': 'სამი ოსტატი. თითოეულს თავისი ხელწერა აქვს.',
     'team.book': 'ჩაეწერე მასთან',
 
     'reviews.kicker': 'რას ამბობენ',
@@ -113,7 +113,7 @@ window.TRANSLATIONS = {
 
     'team.kicker': 'The family',
     'team.title': 'The Crew',
-    'team.lead': 'Four barbers, each with his own signature.',
+    'team.lead': 'Three barbers, each with his own signature.',
     'team.book': 'Book with him',
 
     'reviews.kicker': 'Word on the street',

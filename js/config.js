@@ -73,33 +73,27 @@ window.SITE_CONFIG = {
       note: { ka: 'ახალი იმიჯი თავიდან ბოლომდე', en: 'A new look, start to finish' }, price: 50 },
   ],
 
-  /* ---- Crew (PLACEHOLDER names, nicknames, specialties AND photos) -------
-     The photos are stock images of barbers at work. Replace them with
-     photos of your own team before launch (portrait 4:5, e.g. 900x1125). */
+  /* ---- Crew ------------------------------------------------------------
+     "nickname" is optional (leave it '' to hide it). Photos: portrait 4:5.
+     Add a "specialty" per barber when you have it. */
   barbers: [
     {
-      name: { ka: 'გიორგი', en: 'Giorgi' },
-      nickname: { ka: '„სამართებელი“', en: '“The Razor”' },
-      specialty: { ka: 'სკინ-ფეიდი და სამართებლით მუშაობა', en: 'Skin fades & razor work' },
-      image: 'assets/photos/team/team-1.jpg',
+      name: { ka: 'თემური', en: 'Temuri' },
+      nickname: { ka: '', en: '' },
+      specialty: { ka: 'ბარბერი', en: 'Barber' },
+      image: 'assets/photos/team/temuri.jpg',
     },
     {
-      name: { ka: 'ლუკა', en: 'Luka' },
-      nickname: { ka: '„დონი“', en: '“The Don”' },
-      specialty: { ka: 'წვერის ფორმირება და სკულპტურა', en: 'Beard shaping & sculpting' },
-      image: 'assets/photos/team/team-2.jpg',
+      name: { ka: 'თენგო', en: 'Tengo' },
+      nickname: { ka: '', en: '' },
+      specialty: { ka: 'ბარბერი', en: 'Barber' },
+      image: 'assets/photos/team/tengo.jpg',
     },
     {
-      name: { ka: 'დათო', en: 'Dato' },
-      nickname: { ka: '„ბოსი“', en: '“The Boss”' },
-      specialty: { ka: 'ტექსტურა და თანამედროვე ფორმები', en: 'Texture & modern shapes' },
-      image: 'assets/photos/team/team-3.jpg',
-    },
-    {
-      name: { ka: 'ნიკა', en: 'Nika' },
-      nickname: { ka: '„კონსილიერი“', en: '“The Consigliere”' },
-      specialty: { ka: 'კლასიკური და თანამედროვე სტილი', en: 'Classic & modern styling' },
-      image: 'assets/photos/team/team-4.jpg',
+      name: { ka: 'როლანდი', en: 'Rolandi' },
+      nickname: { ka: '', en: '' },
+      specialty: { ka: 'ბარბერი', en: 'Barber' },
+      image: 'assets/photos/team/rolandi.jpg',
     },
   ],
 
