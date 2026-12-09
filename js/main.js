@@ -8,6 +8,8 @@
   var lang = 'ka';
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
+  // Like $, but never null: a missing element can't crash the page.
+  var el = function (s) { return $(s) || document.createElement('div'); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var esc = function (s) {
     return String(s).replace(/[&<>"']/g, function (c) {
@@ -67,12 +69,8 @@
   };
 
   function renderDynamic() {
-    // Ticker (duplicated for a seamless loop)
-    var words = [1, 2, 3, 4, 5].map(function (n) { return '<span>' + esc(t('ticker.' + n)) + '</span><i>✦</i>'; }).join('');
-    $('#ticker').innerHTML = '<div>' + words + words + '</div><div>' + words + words + '</div>';
-
     // Signature services
-    $('#services-grid').innerHTML = C.services.map(function (s, i) {
+    el('#services-grid').innerHTML = C.services.map(function (s, i) {
       var name = pick(s.name);
       return '<article class="service reveal" style="--d:' + (i * 90) + 'ms">' +
         '<div class="service__media"><img src="' + esc(s.image) + '" alt="' + esc(name) + '" loading="lazy" width="800" height="1000">' +
@@ -87,7 +85,7 @@
     }).join('');
 
     // Team
-    $('#team-grid').innerHTML = C.barbers.map(function (b, i) {
+    el('#team-grid').innerHTML = C.barbers.map(function (b, i) {
       var name = pick(b.name), nick = pick(b.nickname);
       return '<article class="member reveal" style="--d:' + (i * 90) + 'ms">' +
         '<div class="member__photo">' +
@@ -103,7 +101,7 @@
 
     // Reviews (only real ones from config; otherwise an invitation card)
     var reviews = C.reviews || [];
-    $('#reviews-grid').innerHTML = reviews.length
+    el('#reviews-grid').innerHTML = reviews.length
       ? reviews.map(function (r, i) {
           return '<figure class="review reveal" style="--d:' + (i % 3) * 90 + 'ms">' +
             '<span class="review__mark" aria-hidden="true">“</span>' +
@@ -117,14 +115,14 @@
           '<p>' + esc(t('reviews.empty.text')) + '</p></div>' +
           '<a class="btn btn--light" href="' + esc(C.instagram) + '" target="_blank" rel="noopener">' + esc(t('reviews.empty.cta')) + ' <span aria-hidden="true">→</span></a>' +
         '</div>';
-    $('#reviews-grid').classList.toggle('is-empty', !reviews.length);
+    el('#reviews-grid').classList.toggle('is-empty', !reviews.length);
 
     // Full price list
-    $('#price-list').innerHTML = C.prices.map(function (p) { return priceItem(p, 'menu'); }).join('')
+    el('#price-list').innerHTML = C.prices.map(function (p) { return priceItem(p, 'menu'); }).join('')
       .replace(/<li class="menu__item">/g, '<li class="menu__item reveal">');
 
     // Gallery
-    $('#gallery-grid').innerHTML = C.gallery.map(function (g, i) {
+    el('#gallery-grid').innerHTML = C.gallery.map(function (g, i) {
       var cap = pick(g.caption);
       return '<button type="button" class="gallery__item reveal" style="--d:' + (i % 4) * 70 + 'ms" data-index="' + i + '" aria-label="' + esc(t('gallery.open') + ': ' + cap) + '">' +
         '<img src="' + esc(g.src) + '" alt="' + esc(cap) + '" loading="lazy" width="600" height="600">' +
@@ -132,11 +130,11 @@
     }).join('');
 
     // Hours
-    $('#hours').innerHTML = C.hours.map(function (h) {
+    el('#hours').innerHTML = C.hours.map(function (h) {
       return '<div><dt>' + esc(pick(h.days)) + '</dt><dd>' + esc(h.time) + '</dd></div>';
     }).join('');
 
-    $('#address').textContent = pick(C.address);
+    el('#address').textContent = pick(C.address);
 
     observeReveals();
     if (lb.open) showLightbox(lb.index);
@@ -153,7 +151,7 @@
     if (map) map.src = 'https://maps.google.com/maps?q=' + q + '&z=16&output=embed';
     var ig = $('.js-ig-text');
     if (ig) ig.textContent = C.instagramHandle;
-    $('#year').textContent = new Date().getFullYear();
+    el('#year').textContent = new Date().getFullYear();
   }
 
   /* ---------- Navigation ---------- */
@@ -226,7 +224,7 @@
     var g = C.gallery[lb.index];
     $('#lightbox-img').src = g.src;
     $('#lightbox-img').alt = pick(g.caption);
-    $('#lightbox-caption').textContent = pick(g.caption) + '  ·  ' + (lb.index + 1) + ' / ' + n;
+    el('#lightbox-caption').textContent = pick(g.caption) + '  ·  ' + (lb.index + 1) + ' / ' + n;
   }
 
   function openLightbox(i) {
