@@ -67,10 +67,6 @@
   };
 
   function renderDynamic() {
-    // Ticker (duplicated for a seamless loop)
-    var words = [1, 2, 3, 4, 5].map(function (n) { return '<span>' + esc(t('ticker.' + n)) + '</span><i>✦</i>'; }).join('');
-    $('#ticker').innerHTML = '<div>' + words + words + '</div><div>' + words + words + '</div>';
-
     // Signature services
     $('#services-grid').innerHTML = C.services.map(function (s, i) {
       var name = pick(s.name);
