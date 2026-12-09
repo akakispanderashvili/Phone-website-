@@ -30,6 +30,7 @@ window.TRANSLATIONS = {
     'prices.kicker': 'მენიუ',
     'prices.title': 'სრული ფასები',
     'prices.note': 'ყველა ფასი მითითებულია ლარში (₾).',
+    'prices.min': 'წთ',
 
     'booking.kicker': 'ონლაინ ჯავშანი',
     'booking.title': 'ჩაეწერე ერთ წუთში',
@@ -93,6 +94,7 @@ window.TRANSLATIONS = {
     'prices.kicker': 'The menu',
     'prices.title': 'Full price list',
     'prices.note': 'All prices in Georgian lari (₾).',
+    'prices.min': 'min',
 
     'booking.kicker': 'Online booking',
     'booking.title': 'Book in under a minute',

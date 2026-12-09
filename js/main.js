@@ -53,12 +53,12 @@
   }
 
   /* ---------- Content from config ---------- */
-  function priceItem(p, base) {
-    return '<li class="' + base + '__item">' +
-      '<span class="' + base + '__name">' + esc(pick(p.name)) + '</span>' +
-      '<span class="' + base + '__dots" aria-hidden="true"></span>' +
-      '<span class="' + base + '__price">' + esc(p.price) + '&nbsp;' + esc(C.currency) + '</span>' +
-      (p.note ? '<span class="' + base + '__note">' + esc(pick(p.note)) + '</span>' : '') +
+  function priceItem(p) {
+    return '<li class="menu__item">' +
+      '<span class="menu__name">' + esc(pick(p.name)) + '</span>' +
+      '<span class="menu__dots" aria-hidden="true"></span>' +
+      '<span class="menu__price">' + money(p.price) + '</span>' +
+      (p.minutes ? '<span class="menu__note">' + esc(p.minutes) + ' ' + esc(t('prices.min')) + '</span>' : '') +
       '</li>';
   }
 
@@ -100,8 +100,10 @@
     }).join('');
 
     // Full price list
-    el('#price-list').innerHTML = C.prices.map(function (p) { return priceItem(p, 'menu'); }).join('')
-      .replace(/<li class="menu__item">/g, '<li class="menu__item reveal">');
+    el('#price-list').innerHTML = C.prices.map(function (g) {
+      return '<div class="menu-group reveal"><h4 class="menu-group__title">' + esc(pick(g.category)) + '</h4>' +
+        '<ul class="menu">' + g.items.map(priceItem).join('') + '</ul></div>';
+    }).join('');
 
     // Gallery
     el('#gallery-grid').innerHTML = C.gallery.map(function (g, i) {

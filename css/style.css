@@ -67,6 +67,7 @@ html[lang="ka"] .title,
 html[lang="ka"] .service__name,
 html[lang="ka"] .member__name,
 html[lang="ka"] .prices__title,
+html[lang="ka"] .menu-group__title,
 html[lang="ka"] .step h3,
 html[lang="ka"] .rule h3 {
   font-family: 'Noto Sans Georgian', var(--display);
@@ -212,9 +213,11 @@ body.is-loaded .hero__kicker, body.is-loaded .hero__row { opacity: 1; transform:
 .prices__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px 30px; padding-bottom: 22px; border-bottom: 1px solid var(--line-2); }
 .prices__title { font: 400 clamp(30px, 3.6vw, 48px)/1 var(--display); text-transform: uppercase; }
 .prices__note { color: var(--muted); font-size: 14px; }
-.menu { display: grid; column-gap: 72px; }
-@media (min-width: 860px) { .menu { grid-template-columns: 1fr 1fr; } }
-.menu__item { display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: 4px 14px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.menu-groups { display: grid; gap: 56px 72px; margin-top: 44px; }
+@media (min-width: 860px) { .menu-groups { grid-template-columns: 1fr 1fr; align-items: start; } }
+.menu-group__title { font: 400 26px/1 var(--display); text-transform: uppercase; letter-spacing: .02em; padding-bottom: 14px; border-bottom: 1px solid var(--line-2); }
+.menu { display: grid; }
+.menu__item { display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: 4px 14px; padding: 16px 0; border-bottom: 1px solid var(--line); }
 .menu__name { font-weight: 600; font-size: 17px; }
 .menu__dots { border-bottom: 1px dotted var(--line-2); transform: translateY(-5px); min-width: 20px; }
 .menu__price { font: 400 22px/1 var(--display); white-space: nowrap; }

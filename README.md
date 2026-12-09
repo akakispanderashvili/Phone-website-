@@ -28,9 +28,9 @@ assets/                 favicon, social preview image
 
 Almost everything you will want to change lives in **`js/config.js`**:
 
-- **Services:** the 3 big cards: `name`, `desc`, `priceFrom`, `duration` and `image`.
+- **Services:** the 3 big cards: `name`, `desc`, `priceFrom` (the cheapest price in that group), `duration` and `image`.
 - **Barbers:** `name`, `nickname`, `specialty` (in `ka` and `en`) and `image`.
-- **Prices:** `name`, `note` and `price` (a number in GEL; the ₾ sign is added automatically).
+- **Prices:** grouped by `category`; each item has `name`, `price` (GEL; the ₾ sign is added automatically) and `minutes`. Copied from the booking page: keep them in sync.
 - **Hours:** `days` and `time`.
 - **Gallery:** `src` and `caption`.
 - **Contacts:** booking link, phone, Instagram and address.
@@ -55,11 +55,8 @@ Compress JPGs before uploading (for example with squoosh.app) so the site stays 
 | What | Where |
 | --- | --- |
 | Barber specialties (currently just "Barber") and optional nicknames | `js/config.js` → `barbers` |
-| Service durations (45 / 30 / 60 min) and "from" prices | `js/config.js` → `services` |
-| All prices (40 / 25 / 60 / 35 / 25 / 30 / 30 / 50 ₾) | `js/config.js` → `prices` |
 | Opening hours (Mon–Sat 10:00–21:00, Sun 11:00–20:00) | `js/config.js` → `hours` |
 | Gallery, hero and service photos (Unsplash stock) | `assets/photos/` and `js/config.js` → `gallery` |
-| Kids-cut age limit ("Under 12") and the short price notes | `js/config.js` → `prices[].note` |
 | Georgian copy: ask a native speaker to proofread it | `js/i18n.js`, `js/config.js` |
 
 The address, phone number, booking link and Instagram link are the real ones.

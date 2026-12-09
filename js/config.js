@@ -28,49 +28,79 @@ window.SITE_CONFIG = {
 
   currency: '₾',
 
-  /* ---- Signature services: the 3 big photo cards (PLACEHOLDER prices) ---- */
+  /* ---- Signature services: the 3 big photo cards ------------------------- */
   services: [
     {
       name: { ka: 'თმის შეჭრა', en: 'Haircut' },
-      desc: { ka: 'კონსულტაცია, შეჭრა, დაბანა და სტაილინგი. კლასიკა თუ ფეიდი, შენ ირჩევ.',
-              en: 'Consultation, cut, wash and styling. Classic or fade, your call.' },
-      priceFrom: 40, duration: { ka: '45 წთ', en: '45 min' },
+      desc: { ka: 'ფეიდი, ტეიპერი, კლასიკური თუ თანამედროვე: მოკლე თმიდან გრძელამდე.',
+              en: 'Fade, taper, classic or modern, from short hair to long.' },
+      priceFrom: 30, duration: { ka: '30–60 წთ', en: '30–60 min' },
       image: 'assets/photos/service-haircut.jpg',
     },
     {
       name: { ka: 'წვერის ფორმირება', en: 'Beard shaping' },
-      desc: { ka: 'ფორმა, კონტური სამართებლით, ცხელი პირსახოცი, ზეთი და ბალზამი.',
-              en: 'Shape, razor line-up, hot towel, oil and balm.' },
-      priceFrom: 25, duration: { ka: '30 წთ', en: '30 min' },
+      desc: { ka: 'კლასიკური, სრული თუ მოკლე წვერი, წვერის ფეიდი ან მსუბუქი ჯაგარი.',
+              en: 'Classic, full or short beard, beard fade or light stubble.' },
+      priceFrom: 20, duration: { ka: '15–40 წთ', en: '15–40 min' },
       image: 'assets/photos/service-beard.jpg',
     },
     {
-      name: { ka: 'სტილის შექმნა', en: 'Style creation' },
-      desc: { ka: 'ახალი იმიჯი თავიდან ბოლომდე: თმა, წვერი და რჩევები ყოველდღიური მოვლისთვის.',
-              en: 'A new look start to finish: hair, beard and advice for everyday care.' },
-      priceFrom: 50, duration: { ka: '60 წთ', en: '60 min' },
+      name: { ka: 'კომბო', en: 'Combos' },
+      desc: { ka: 'თმა და წვერი ერთად, ვაქსინგით, ნიღბით ან სრული მომსახურებით.',
+              en: 'Hair and beard together, with waxing, a face mask or the full service.' },
+      priceFrom: 45, duration: { ka: '30–90 წთ', en: '30–90 min' },
       image: 'assets/photos/service-style.jpg',
     },
   ],
 
-  /* ---- Full price list in GEL (PLACEHOLDER prices) ----------------------- */
+  /* ---- Full price list in GEL, grouped like the booking page ------------
+     Copied from aichatbot.ge/book/gangster-barbershop. "minutes" is the
+     duration. Keep this in sync when prices change there. */
   prices: [
-    { name: { ka: 'თმის შეჭრა', en: 'Haircut' },
-      note: { ka: 'კონსულტაცია, დაბანა, სტაილინგი', en: 'Consultation, wash & styling' }, price: 40 },
-    { name: { ka: 'წვერის ფორმირება', en: 'Beard shaping' },
-      note: { ka: 'კონტური, ზეთი, ბალზამი', en: 'Line-up, oil & balm' }, price: 25 },
-    { name: { ka: 'თმა + წვერი', en: 'Haircut + Beard' },
-      note: { ka: 'სრული პაკეტი', en: 'The full package' }, price: 60 },
-    { name: { ka: 'პარსვა სამართებლით და ცხელი პირსახოცით', en: 'Hot towel straight-razor shave' },
-      note: { ka: 'ძველი სკოლის რიტუალი', en: 'The old-school ritual' }, price: 35 },
-    { name: { ka: 'მანქანით შეჭრა', en: 'Buzz cut' },
-      note: { ka: 'ერთი სიგრძე, სუფთა ხაზები', en: 'One length, clean lines' }, price: 25 },
-    { name: { ka: 'ბავშვის თმის შეჭრა', en: 'Kids cut' },
-      note: { ka: '12 წლამდე', en: 'Under 12' }, price: 30 },
-    { name: { ka: 'წვერის შეღებვა', en: 'Beard coloring' },
-      note: { ka: 'ბუნებრივი ტონი', en: 'Natural-looking tone' }, price: 30 },
-    { name: { ka: 'სტილის შექმნა', en: 'Style creation' },
-      note: { ka: 'ახალი იმიჯი თავიდან ბოლომდე', en: 'A new look, start to finish' }, price: 50 },
+    {
+      category: { ka: 'თმა', en: 'Hair' },
+      items: [
+        { name: { ka: 'ფეიდი', en: 'Fade' }, price: 40, minutes: 40 },
+        { name: { ka: 'ტეიპერი', en: 'Taper' }, price: 35, minutes: 30 },
+        { name: { ka: 'თანამედროვე', en: 'Modern cut' }, price: 45, minutes: 50 },
+        { name: { ka: 'კლასიკური', en: 'Classic cut' }, price: 45, minutes: 50 },
+        { name: { ka: 'მოკლე', en: 'Short cut' }, price: 30, minutes: 30 },
+        { name: { ka: 'გრძელი', en: 'Long hair' }, price: 50, minutes: 60 },
+      ],
+    },
+    {
+      category: { ka: 'წვერი', en: 'Beard' },
+      items: [
+        { name: { ka: 'კლასიკური წვერი', en: 'Classic beard' }, price: 35, minutes: 35 },
+        { name: { ka: 'სრული წვერი', en: 'Full beard' }, price: 40, minutes: 40 },
+        { name: { ka: 'მოკლე წვერი', en: 'Short beard' }, price: 25, minutes: 20 },
+        { name: { ka: 'წვერის ფეიდი', en: 'Beard fade' }, price: 30, minutes: 30 },
+        { name: { ka: 'მსუბუქი ჯაგარი', en: 'Light stubble' }, price: 20, minutes: 15 },
+      ],
+    },
+    {
+      category: { ka: 'ბავშვები', en: 'Kids' },
+      items: [
+        { name: { ka: 'ბავშვის შეჭრა 0–5 წელი', en: 'Kids cut, ages 0–5' }, price: 40, minutes: 40 },
+        { name: { ka: 'ბავშვის შეჭრა 6–12 წელი', en: 'Kids cut, ages 6–12' }, price: 40, minutes: 40 },
+        { name: { ka: 'ბავშვის შეჭრა 13–17 წელი', en: 'Kids cut, ages 13–17' }, price: 40, minutes: 40 },
+      ],
+    },
+    {
+      category: { ka: 'კომბო', en: 'Combos' },
+      items: [
+        { name: { ka: 'თმა, წვერი და ვაქსინგი', en: 'Hair, beard & waxing' }, price: 90, minutes: 90 },
+        { name: { ka: 'თმა, წვერი და ნიღაბი', en: 'Hair, beard & face mask' }, price: 90, minutes: 90 },
+        { name: { ka: 'წვერი, ვაქსინგი და ნიღაბი', en: 'Beard, waxing & face mask' }, price: 70, minutes: 60 },
+        { name: { ka: 'სრული მომსახურება', en: 'Full service' }, price: 100, minutes: 90 },
+        { name: { ka: 'თმის გადაპარსვა და წვერის მოწესრიგება', en: 'Head shave & beard trim' }, price: 50, minutes: 40 },
+        { name: { ka: 'თმის გადაპარსვა და წვერის გადაპარსვა', en: 'Head shave & beard shave' }, price: 45, minutes: 30 },
+        { name: { ka: 'თმის შეჭრა + წვერის მოწესრიგება', en: 'Haircut + beard trim' }, price: 70, minutes: 60 },
+        { name: { ka: 'თმის გადაპარსვა', en: 'Head shave' }, price: 25, minutes: 15 },
+        { name: { ka: 'ცვილი', en: 'Waxing' }, price: 15, minutes: 10 },
+        { name: { ka: 'წარბები', en: 'Eyebrows' }, price: 10, minutes: 10 },
+      ],
+    },
   ],
 
   /* ---- Crew ------------------------------------------------------------
