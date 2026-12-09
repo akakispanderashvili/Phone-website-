@@ -18,8 +18,14 @@ window.TRANSLATIONS = {
     'cta.call': 'დარეკე',
 
     'hero.kicker': 'თბილისი · საბურთალო',
+    'hero.lead': 'მამაკაცის ბარბერშოპი ძველი სკოლის წესებით. შემოდი როგორიც ხარ, გადი როგორც ბოსი.',
     'hero.scroll': 'ქვემოთ',
 
+    'ticker.1': 'თმის შეჭრა',
+    'ticker.2': 'წვერის ფორმირება',
+    'ticker.3': 'სტილის შექმნა',
+    'ticker.4': 'ცხელი პირსახოცი',
+    'ticker.5': 'ოჯახის საქმე',
 
     'services.kicker': 'რას ვაკეთებთ',
     'services.title': 'სერვისები',
@@ -88,8 +94,14 @@ window.TRANSLATIONS = {
     'cta.call': 'Call us',
 
     'hero.kicker': 'Tbilisi · Saburtalo',
+    'hero.lead': 'A men’s barbershop that runs on old-school rules. Walk in as you are, walk out like the boss.',
     'hero.scroll': 'Scroll',
 
+    'ticker.1': 'Haircut',
+    'ticker.2': 'Beard shaping',
+    'ticker.3': 'Style creation',
+    'ticker.4': 'Hot towel shave',
+    'ticker.5': 'Family business',
 
     'services.kicker': 'What we do',
     'services.title': 'Services',
