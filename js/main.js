@@ -1,8 +1,13 @@
-/* Gangster Barbershop: site behaviour (no dependencies) */
+/* Gangster Barbershop: site behaviour (no dependencies)
+   Content (prices, services, barbers, hours, contacts, gallery) comes from
+   content/site.json, which the owner edits in Pages CMS (.pages.yml).
+   If that file can't be loaded, js/content-fallback.js is used instead. */
 (function () {
   'use strict';
 
-  var C = window.SITE_CONFIG;
+  var CONTENT_URL = 'content/site.json';
+  var FALLBACK = window.SITE_CONTENT_FALLBACK || {};
+  var C = null; // filled in by loadContent()
   var T = window.TRANSLATIONS;
   var LANGS = ['ka', 'en'];
   var lang = 'ka';
@@ -12,12 +17,15 @@
   var el = function (s) { return $(s) || document.createElement('div'); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var esc = function (s) {
-    return String(s).replace(/[&<>"']/g, function (c) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   };
   var t = function (key) { return (T[lang] && T[lang][key]) || T.ka[key] || key; };
   var pick = function (obj) { return obj && typeof obj === 'object' ? (obj[lang] || obj.ka || '') : (obj || ''); };
+  var list = function (v) { return Array.isArray(v) ? v.filter(function (x) { return x && typeof x === 'object'; }) : []; };
+  // Site-relative photo path: "/assets/x.jpg" would skip the /Phone-website-/ folder on GitHub Pages.
+  var asset = function (p) { p = String(p || ''); return /^(https?:)?\/\//i.test(p) ? p : p.replace(/^\/+/, ''); };
 
   /* ---------- Language ---------- */
   function storedLang() {
@@ -52,7 +60,7 @@
     renderDynamic();
   }
 
-  /* ---------- Content from config ---------- */
+  /* ---------- Content from content/site.json ---------- */
   function priceItem(p) {
     return '<li class="menu__item">' +
       '<span class="menu__name">' + esc(pick(p.name)) + '</span>' +
@@ -65,15 +73,16 @@
   var two = function (n) { return ('0' + n).slice(-2); };
   var money = function (n) { return esc(n) + '&nbsp;' + esc(C.currency); };
   var bookLink = function (cls, label) {
-    return '<a class="' + cls + '" href="' + esc(C.bookingUrl) + '" target="_blank" rel="noopener">' + esc(label) + ' <span aria-hidden="true">→</span></a>';
+    return '<a class="' + cls + '" href="' + esc(C.contacts.bookingUrl || el('.js-book').getAttribute('href') || '#') + '" target="_blank" rel="noopener">' + esc(label) + ' <span aria-hidden="true">→</span></a>';
   };
 
   function renderDynamic() {
+    if (!C) return; // content not loaded yet
     // Signature services
-    el('#services-grid').innerHTML = C.services.map(function (s, i) {
+    el('#services-grid').innerHTML = list(C.services).map(function (s, i) {
       var name = pick(s.name);
       return '<article class="service reveal" style="--d:' + (i * 90) + 'ms">' +
-        '<div class="service__media"><img src="' + esc(s.image) + '" alt="' + esc(name) + '" loading="lazy" width="800" height="1000">' +
+        '<div class="service__media"><img src="' + esc(asset(s.image)) + '" alt="' + esc(name) + '" loading="lazy" width="800" height="1000">' +
           '<span class="service__no">' + two(i + 1) + '</span></div>' +
         '<div class="service__body">' +
           '<div class="service__top"><h3 class="service__name">' + esc(name) + '</h3>' +
@@ -85,11 +94,11 @@
     }).join('');
 
     // Team
-    el('#team-grid').innerHTML = C.barbers.map(function (b, i) {
+    el('#team-grid').innerHTML = list(C.barbers).map(function (b, i) {
       var name = pick(b.name), nick = pick(b.nickname);
       return '<article class="member reveal" style="--d:' + (i * 90) + 'ms">' +
         '<div class="member__photo">' +
-          '<img src="' + esc(b.image) + '" alt="' + esc(name) + '" loading="lazy" width="720" height="900">' +
+          '<img src="' + esc(asset(b.image)) + '" alt="' + esc(name) + '" loading="lazy" width="720" height="900">' +
           '<span class="member__no">' + two(i + 1) + '</span>' +
           bookLink('member__book', t('team.book')) +
         '</div>' +
@@ -100,42 +109,91 @@
     }).join('');
 
     // Full price list
-    el('#price-list').innerHTML = C.prices.map(function (g) {
+    el('#price-list').innerHTML = list(C.prices).map(function (g) {
       return '<div class="menu-group reveal"><h4 class="menu-group__title">' + esc(pick(g.category)) + '</h4>' +
-        '<ul class="menu">' + g.items.map(priceItem).join('') + '</ul></div>';
+        '<ul class="menu">' + list(g.items).map(priceItem).join('') + '</ul></div>';
     }).join('');
 
     // Gallery
-    el('#gallery-grid').innerHTML = C.gallery.map(function (g, i) {
+    el('#gallery-grid').innerHTML = list(C.gallery).map(function (g, i) {
       var cap = pick(g.caption);
       return '<button type="button" class="gallery__item reveal" style="--d:' + (i % 4) * 70 + 'ms" data-index="' + i + '" aria-label="' + esc(t('gallery.open') + ': ' + cap) + '">' +
-        '<img src="' + esc(g.src) + '" alt="' + esc(cap) + '" loading="lazy" width="600" height="600">' +
+        '<img src="' + esc(asset(g.image)) + '" alt="' + esc(cap) + '" loading="lazy" width="600" height="600">' +
         '<span class="gallery__cap"><b>' + ('0' + (i + 1)).slice(-2) + '</b>' + esc(cap) + '</span></button>';
     }).join('');
 
     // Hours
-    el('#hours').innerHTML = C.hours.map(function (h) {
+    el('#hours').innerHTML = list(C.hours).map(function (h) {
       return '<div><dt>' + esc(pick(h.days)) + '</dt><dd>' + esc(h.time) + '</dd></div>';
     }).join('');
 
-    el('#address').textContent = pick(C.address);
+    el('#address').textContent = pick(C.contacts.address);
 
     observeReveals();
     if (lb.open) showLightbox(lb.index);
   }
 
+  // Contacts. An empty field keeps the link that is already written in index.html.
   function applyStaticConfig() {
-    $$('.js-book').forEach(function (a) { a.href = C.bookingUrl; a.target = '_blank'; a.rel = 'noopener'; });
-    $$('.js-phone').forEach(function (a) { a.href = 'tel:' + C.phone; });
-    $$('.js-phone-text').forEach(function (a) { a.textContent = C.phoneDisplay; });
-    $$('.js-instagram').forEach(function (a) { a.href = C.instagram; });
-    var q = encodeURIComponent(C.mapQuery);
-    $$('.js-directions').forEach(function (a) { a.href = 'https://www.google.com/maps/search/?api=1&query=' + q; });
-    var map = $('#map');
-    if (map) map.src = 'https://maps.google.com/maps?q=' + q + '&z=16&output=embed';
-    var ig = $('.js-ig-text');
-    if (ig) ig.textContent = C.instagramHandle;
-    el('#year').textContent = new Date().getFullYear();
+    var k = C.contacts;
+    if (k.bookingUrl) $$('.js-book').forEach(function (a) { a.href = k.bookingUrl; a.target = '_blank'; a.rel = 'noopener'; });
+    if (k.phone) {
+      // "+995 558 121 611" is shown as typed; the tel: link keeps only + and digits.
+      var tel = String(k.phone).replace(/[^\d+]/g, '');
+      $$('.js-phone').forEach(function (a) { a.href = 'tel:' + tel; });
+      $$('.js-phone-text').forEach(function (a) { a.textContent = k.phone; });
+    }
+    if (k.instagram) {
+      $$('.js-instagram').forEach(function (a) { a.href = k.instagram; });
+      // https://www.instagram.com/name/?hl=ka  ->  @name
+      var handle = String(k.instagram).split(/[?#]/)[0].replace(/\/+$/, '').split('/').pop();
+      var ig = $('.js-ig-text');
+      if (ig && handle) ig.textContent = '@' + handle.replace(/^@/, '');
+    }
+    if (k.mapQuery) {
+      var q = encodeURIComponent(k.mapQuery);
+      $$('.js-directions').forEach(function (a) { a.href = 'https://www.google.com/maps/search/?api=1&query=' + q; });
+      var map = $('#map');
+      if (map && map.getAttribute('src') !== 'https://maps.google.com/maps?q=' + q + '&z=16&output=embed') {
+        map.src = 'https://maps.google.com/maps?q=' + q + '&z=16&output=embed';
+      }
+    }
+  }
+
+  /* ---------- Loading content/site.json ---------- */
+  // Missing sections (or a file that can't be read) fall back to js/content-fallback.js.
+  function useContent(data) {
+    var c = data && typeof data === 'object' && !Array.isArray(data) ? data : {};
+    Object.keys(FALLBACK).forEach(function (key) {
+      if (c[key] == null) c[key] = FALLBACK[key];
+    });
+    if (!c.contacts || typeof c.contacts !== 'object') c.contacts = {};
+    if (c.currency == null) c.currency = '₾';
+    var first = !C;
+    C = c;
+    applyStaticConfig();
+    renderDynamic();
+    // A link like .../#team was scrolled to before the content existed: scroll again now.
+    var target = null;
+    try { target = first && location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) { /* bad hash */ }
+    if (target && window.scrollY > 0) target.scrollIntoView({ block: 'start' });
+  }
+
+  function loadContent() {
+    if (!window.fetch) { useContent(null); return; }
+    // no-cache: the browser asks the server every time, so price changes show up right away.
+    fetch(CONTENT_URL, { cache: 'no-cache' })
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(useContent)
+      .catch(function (err) {
+        // The file is missing or unreadable, or a value in it broke rendering.
+        if (window.console) console.warn('content/site.json could not be used, showing js/content-fallback.js.', err);
+        C = null;
+        useContent(null);
+      });
   }
 
   /* ---------- Navigation ---------- */
@@ -203,10 +261,12 @@
   var lb = { open: false, index: 0, lastFocus: null };
 
   function showLightbox(i) {
-    var n = C.gallery.length;
+    var items = C ? list(C.gallery) : [];
+    var n = items.length;
+    if (!n) return;
     lb.index = (i + n) % n;
-    var g = C.gallery[lb.index];
-    $('#lightbox-img').src = g.src;
+    var g = items[lb.index];
+    $('#lightbox-img').src = asset(g.image);
     $('#lightbox-img').alt = pick(g.caption);
     el('#lightbox-caption').textContent = pick(g.caption) + '  ·  ' + (lb.index + 1) + ' / ' + n;
   }
@@ -264,9 +324,10 @@
   }
 
   /* ---------- Boot ---------- */
-  applyStaticConfig();
+  el('#year').textContent = new Date().getFullYear();
   initNav();
   initLightbox();
   setLang(storedLang(), false);
+  loadContent();
   requestAnimationFrame(function () { document.body.classList.add('is-loaded'); });
 })();

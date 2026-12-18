@@ -1,0 +1,248 @@
+# Pages CMS (https://pagescms.org): the admin panel for this site.
+# The owner edits content/site.json through these forms; every save is a
+# commit to the main branch and GitHub Pages publishes it in 1-2 minutes.
+# Photos go to assets/photos/ and are saved as relative paths
+# (assets/photos/...), so they work under /Phone-website-/ and on a custom domain.
+
+media:
+  - name: photos
+    label: ფოტოები
+    icon: Image01
+    input: assets/photos
+    output: assets/photos
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+    maxsize: 5MB
+
+settings:
+  content:
+    # Keep any key in site.json that the form below doesn't describe.
+    merge: true
+  commit:
+    templates:
+      update: 'Update {path} via admin panel'
+      create: 'Add {path} via admin panel'
+      delete: 'Delete {path} via admin panel'
+
+# Text in two languages: { "ka": "...", "en": "..." }
+components:
+  text2:
+    type: object
+    fields:
+      - name: ka
+        label: ქართულად
+        type: string
+        required: true
+      - name: en
+        label: English
+        type: string
+  longtext2:
+    type: object
+    fields:
+      - name: ka
+        label: ქართულად
+        type: text
+        required: true
+      - name: en
+        label: English
+        type: text
+
+content:
+  - name: site
+    label: საიტის შინაარსი
+    icon: Store01
+    type: file
+    path: content/site.json
+    operations:
+      create: false
+      delete: false
+    fields:
+      # ---------------- Prices ----------------
+      - name: prices
+        label: ფასები
+        description: 'ფასების სრული სია კატეგორიებით (თმა, წვერი, ბავშვები, კომბო). ფასი იწერება მხოლოდ რიცხვით, ₾ ნიშანი თავისით ემატება. გადაათრიეთ ჩანაწერი, რომ რიგითობა შეცვალოთ.'
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{category.ka}'
+        fields:
+          - name: category
+            label: კატეგორიის სახელი
+            component: text2
+          - name: items
+            label: მომსახურებები
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{name.ka}: {price} ₾ · {minutes} წთ'
+            fields:
+              - name: name
+                label: სახელი
+                component: text2
+              - name: price
+                label: ფასი (₾)
+                type: number
+                required: true
+                options:
+                  min: 0
+              - name: minutes
+                label: ხანგრძლივობა (წუთი)
+                description: 'ცარიელი დატოვეთ, თუ წუთების ჩვენება არ გინდათ.'
+                type: number
+                options:
+                  min: 0
+
+      # ---------------- Signature services ----------------
+      - name: services
+        label: სერვისის ბარათები (3 დიდი ბარათი)
+        description: 'სამი დიდი ფოტო-ბარათი „სერვისები" სექციაში. ფოტო: ვერტიკალური 4:5, მინიმუმ 800×1000.'
+        type: object
+        list:
+          min: 3
+          max: 3
+          collapsible:
+            collapsed: true
+            summary: '{index}. {name.ka}'
+        fields:
+          - name: name
+            label: სათაური
+            component: text2
+          - name: desc
+            label: აღწერა
+            component: longtext2
+          - name: priceFrom
+            label: ფასი „-დან" (₾)
+            description: 'ყველაზე იაფი ფასი ამ ჯგუფში, მაგ. 30 → „30 ₾-დან".'
+            type: number
+            required: true
+            options:
+              min: 0
+          - name: duration
+            label: ხანგრძლივობა
+            description: 'მაგ. „30–60 წთ" / „30–60 min".'
+            component: text2
+          - name: image
+            label: ფოტო
+            type: image
+            required: true
+            options:
+              media: photos
+
+      # ---------------- Barbers ----------------
+      - name: barbers
+        label: ბარბერები
+        description: 'ფოტო: ვერტიკალური 4:5, მინიმუმ 720×900. საიტზე ავტომატურად შავ-თეთრად ჩანს.'
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{name.ka}'
+        fields:
+          - name: name
+            label: სახელი
+            component: text2
+          - name: nickname
+            label: ზედმეტსახელი
+            description: 'არასავალდებულო. ცარიელი დატოვეთ, თუ არ გინდათ.'
+            type: object
+            fields:
+              - name: ka
+                label: ქართულად
+                type: string
+              - name: en
+                label: English
+                type: string
+          - name: specialty
+            label: სპეციალობა
+            component: text2
+          - name: image
+            label: ფოტო
+            type: image
+            required: true
+            options:
+              media: photos
+              path: assets/photos/team
+
+      # ---------------- Opening hours ----------------
+      - name: hours
+        label: სამუშაო საათები
+        type: object
+        list:
+          collapsible:
+            collapsed: false
+            summary: '{days.ka}: {time}'
+        fields:
+          - name: days
+            label: დღეები
+            description: 'მაგ. „ორშაბათი – შაბათი" / „Monday – Saturday".'
+            component: text2
+          - name: time
+            label: საათები
+            description: 'მაგ. „10:00 – 21:00".'
+            type: string
+            required: true
+
+      # ---------------- Contacts ----------------
+      - name: contacts
+        label: კონტაქტები
+        type: object
+        fields:
+          - name: phone
+            label: ტელეფონი
+            description: 'ისე ჩაწერეთ, როგორც საიტზე უნდა ჩანდეს, მაგ. „+995 558 121 611".'
+            type: string
+            required: true
+          - name: bookingUrl
+            label: ჯავშნის ბმული
+            description: 'სადაც „დაჯავშნა" ღილაკები მიდის.'
+            type: string
+            required: true
+            pattern:
+              regex: '^https?://\S+$'
+              message: 'ბმული უნდა იწყებოდეს https://-ით'
+          - name: instagram
+            label: Instagram-ის ბმული
+            description: 'მაგ. https://www.instagram.com/gangsterbarbershop.ge (საიტზე @სახელი ავტომატურად გამოჩნდება).'
+            type: string
+            required: true
+            pattern:
+              regex: '^https?://\S+$'
+              message: 'ბმული უნდა იწყებოდეს https://-ით'
+          - name: address
+            label: მისამართი
+            component: text2
+          - name: mapQuery
+            label: მისამართი რუკისთვის
+            description: 'რას ეძებს Google Maps (ლათინური ასოებით), მაგ. „Ana Kalandadze St 5, Tbilisi".'
+            type: string
+            required: true
+
+      # ---------------- Gallery ----------------
+      - name: gallery
+        label: გალერეა
+        description: 'კომპიუტერზე 1-ლი და მე-6 ფოტო უფრო დიდია. რიგები ლამაზად ივსება 8 ან 12 ფოტოთი. ფოტო: კვადრატული, მინიმუმ 1000×1000.'
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{index}. {caption.ka}'
+        fields:
+          - name: image
+            label: ფოტო
+            type: image
+            required: true
+            options:
+              media: photos
+              path: assets/photos/gallery
+          - name: caption
+            label: წარწერა
+            component: text2
+
+      # ---------------- Other ----------------
+      - name: currency
+        label: ვალუტის ნიშანი
+        description: 'ფასების გვერდით ჩანს. ჩვეულებრივ არ იცვლება.'
+        type: string
+        required: true

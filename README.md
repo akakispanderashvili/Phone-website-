@@ -4,17 +4,84 @@ One-page website for **Gangster Barbershop** ([@gangsterbarbershop.ge](https://w
 
 **Live site:** https://akakispanderashvili.github.io/Phone-website-/
 
-Plain HTML, CSS and vanilla JavaScript. There is no build step: open `index.html` in a browser and it works.
+Plain HTML, CSS and vanilla JavaScript. There is no build step. Content is edited in an admin panel ([Pages CMS](https://pagescms.org)), described in Georgian below.
+
+## ადმინ პანელი (მეპატრონისთვის)
+
+ფასები, სერვისის ბარათები, ბარბერები, სამუშაო საათები, კონტაქტები და გალერეის ფოტოები იცვლება ადმინ პანელიდან, კოდის გარეშე. ადმინ პანელი არის **Pages CMS**: https://app.pagescms.org
+
+ყოველი შენახვის შემდეგ საიტი თავისით განახლდება **1–2 წუთში**. თუ ცვლილება არ ჩანს, გვერდი განაახლეთ (ტელეფონზე: ჩამოსქროლეთ ზემოდან ქვემოთ).
+
+### ერთჯერადი მომზადება (აკეთებს ის, ვისაც GitHub-ზე ეს რეპოზიტორია ეკუთვნის)
+
+1. გახსენით https://app.pagescms.org და შედით **Sign in with GitHub**-ით.
+2. დააყენეთ Pages CMS-ის GitHub App რეპოზიტორიაზე `akakispanderashvili/Phone-website-` (საიტი თავად შემოგთავაზებთ).
+3. გახსენით პროექტი `Phone-website-`, ბრენჩი `main`.
+4. მარცხნივ **Collaborators** → **Invite collaborator** → ჩაწერეთ მეპატრონის ელ-ფოსტა → **Send invitations**.
+
+მეპატრონეს GitHub-ის ანგარიში არ სჭირდება.
+
+### შესვლა ადმინში
+
+1. გახსენით მოსაწვევი წერილი ელ-ფოსტაში და დააჭირეთ ბმულს (ან გახსენით https://app.pagescms.org).
+2. აირჩიეთ **Continue with email** და ჩაწერეთ **იგივე ელ-ფოსტა**, რომელზეც მოსაწვევი მოვიდა. ელ-ფოსტაზე მოვა 6-ნიშნა კოდი: ჩაწერეთ.
+3. აირჩიეთ პროექტი **Phone-website-**.
+4. მარცხენა მენიუში გახსენით **საიტის შინაარსი**. ფოტოები ცალკე არის **ფოტოები**-ში.
+
+ფორმაში სექციებია: **ფასები**, **სერვისის ბარათები**, **ბარბერები**, **სამუშაო საათები**, **კონტაქტები**, **გალერეა**. ჩანაწერზე დაჭერით ის იხსნება, გადათრევით იცვლება რიგითობა.
+
+### როგორ შევცვალო ფასი
+
+1. **საიტის შინაარსი** → **ფასები**.
+2. გახსენით კატეგორია (მაგ. **თმა**), შემდეგ საჭირო მომსახურება (მაგ. **ფეიდი**).
+3. ველში **ფასი (₾)** ჩაწერეთ ახალი ფასი, **მხოლოდ რიცხვი** (მაგ. `45`). ₾ ნიშანი თავისით ემატება.
+4. საჭიროების შემთხვევაში შეცვალეთ **ხანგრძლივობა (წუთი)**.
+5. დააჭირეთ **Save**-ს (ზემოთ მარჯვნივ).
+
+ახალი მომსახურება: კატეგორიის სიის ბოლოში დააჭირეთ **Add item**-ს და შეავსეთ სახელი ქართულად და ინგლისურად, ფასი და წუთები. წასაშლელად ჩანაწერთან აირჩიეთ **Remove item**.
+
+თუ სერვისის დიდ ბარათზე ფასი „-დან" უნდა შეიცვალოს (მაგ. „30 ₾-დან"), ის ცალკეა: **სერვისის ბარათები** → ბარათი → **ფასი „-დან" (₾)**.
+
+> ფასები ჯავშნის გვერდზეც არის (aichatbot.ge): იქაც ერთნაირად შეცვალეთ.
+
+### როგორ შევცვალო ფოტო
+
+1. **საიტის შინაარსი** → **ბარბერები**, **გალერეა** ან **სერვისის ბარათები**.
+2. გახსენით საჭირო ჩანაწერი და ველში **ფოტო** დააჭირეთ ფოტოს.
+3. აირჩიეთ **Upload**, ატვირთეთ ფოტო კომპიუტერიდან ან ტელეფონიდან და მონიშნეთ ის. (ან აირჩიეთ უკვე ატვირთული ფოტო.)
+4. გალერეაში შეცვალეთ **წარწერაც**, ქართულად და ინგლისურად.
+5. დააჭირეთ **Save**-ს.
+
+ახალი ფოტო გალერეაში: **გალერეა** → **Add item**. კომპიუტერზე 1-ლი და მე-6 ფოტო უფრო დიდია, ხოლო რიგები ლამაზად ივსება 8 ან 12 ფოტოთი.
+
+ფოტოს რჩევები:
+
+- ფორმატი: JPG, PNG ან WEBP, მაქსიმუმ 5 MB. ტელეფონის ფოტოები ჯობია ჯერ შეკუმშოთ (მაგ. https://squoosh.app), რომ საიტი სწრაფად ჩაიტვირთოს.
+- ბარბერი: ვერტიკალური (4:5), მინიმუმ 720×900. საიტზე ავტომატურად შავ-თეთრად ჩანს.
+- გალერეა: კვადრატული, მინიმუმ 1000×1000. სერვისის ბარათი: ვერტიკალური (4:5), მინიმუმ 800×1000.
+- საიტის დიზაინი შავ-თეთრია. გალერეისა და სერვისის ფოტოები ისე გამოჩნდება, როგორც ატვირთავთ, ამიტომ ფერადი ფოტო ჯობია ჯერ შავ-თეთრად გადააკეთოთ.
+
+### სხვა ცვლილებები
+
+- **სამუშაო საათები**: დღეები (ქართულად/ინგლისურად) და საათები, მაგ. `10:00 – 21:00`.
+- **კონტაქტები**: ტელეფონი (ისე, როგორც საიტზე უნდა ჩანდეს), ჯავშნის ბმული, Instagram-ის ბმული, მისამართი და მისამართი რუკისთვის.
+- **ბარბერები**: სახელი, ზედმეტსახელი (არასავალდებულო), სპეციალობა, ფოტო. ახალი ბარბერი: **Add item**.
+
+ყოველი ცვლილება ინახება GitHub-ზე, ამიტომ ნებისმიერი შეცდომის გასწორება და ძველი ვერსიის დაბრუნება ყოველთვის შეიძლება.
+
 
 ## Structure
 
 ```
 index.html              page markup, SEO and Open Graph tags
 404.html                "page not found" page
+content/site.json       EDITABLE CONTENT: prices, services, barbers, hours, contacts, gallery
+.pages.yml              admin panel (Pages CMS) forms for content/site.json; uploads go to assets/photos/
 css/style.css           all styles (colors are CSS variables at the top)
-js/config.js            EDITABLE CONTENT: services, barbers, prices, hours, contacts, gallery
+js/content-fallback.js  safety-net copy of content/site.json (do not edit by hand)
 js/i18n.js              all interface text in Georgian (ka) and English (en)
-js/main.js              language switch, menu, animations, lightbox
+js/main.js              loads content/site.json, language switch, menu, animations, lightbox
+tools/update-fallback.js  regenerates js/content-fallback.js from content/site.json
 assets/                 favicon, social preview image
   photos/hero.jpg       big photo at the top of the page
   photos/service-*.jpg  the 3 signature service cards
@@ -26,22 +93,28 @@ assets/                 favicon, social preview image
 
 ## Editing content
 
-Almost everything you will want to change lives in **`js/config.js`**:
+The owner edits content in the admin panel (see the Georgian guide above). Everything it edits lives in **`content/site.json`**, which you can also edit by hand:
 
-- **Services:** the 3 big cards: `name`, `desc`, `priceFrom` (the cheapest price in that group), `duration` and `image`.
-- **Barbers:** `name`, `nickname`, `specialty` (in `ka` and `en`) and `image`.
-- **Prices:** grouped by `category`; each item has `name`, `price` (GEL; the ₾ sign is added automatically) and `minutes`. Copied from the booking page: keep them in sync.
-- **Hours:** `days` and `time`.
-- **Gallery:** `src` and `caption`.
-- **Contacts:** booking link, phone, Instagram and address.
+- **prices:** grouped by `category`; each item has `name`, `price` (GEL; the ₾ sign is added automatically) and `minutes` (leave empty to hide). Copied from the booking page: keep them in sync.
+- **services:** the 3 big cards: `name`, `desc`, `priceFrom` (the cheapest price in that group), `duration` and `image`.
+- **barbers:** `name`, `nickname` (optional), `specialty` and `image`.
+- **hours:** `days` and `time`.
+- **contacts:** `phone` (as shown; the `tel:` link keeps only `+` and digits), `bookingUrl`, `instagram` (the `@handle` is taken from the link), `address` and `mapQuery` (what Google Maps searches for).
+- **gallery:** `image` and `caption`.
+
+Every text has a `ka` and an `en` version. Photo paths are relative (`assets/photos/...`) so they work under `/Phone-website-/`.
+
+`js/main.js` fetches `content/site.json` with `cache: 'no-cache'`, so edits show up as soon as GitHub Pages has published them. If the file can't be loaded (for example when `index.html` is opened straight from disk) or a section is missing, the page uses `js/content-fallback.js` instead, so it never shows empty sections. That file is a snapshot: after larger content changes, refresh it with `node tools/update-fallback.js` and commit.
 
 Interface text (buttons, headings, the About story) is in **`js/i18n.js`**. Every key has a `ka` and an `en` version.
 
+When you change CSS or JS, bump the `?v=` number on the `<link>` and `<script>` tags in `index.html` so phones don't keep the old cached file. `content/site.json` doesn't need this.
+
 ### Replacing photos
 
-The easiest way: overwrite a file in `assets/photos/` with your own photo under the same name. Or put a new file there and change its path in `js/config.js` (the hero photo is in `index.html`).
+In the admin panel, or by hand: overwrite a file in `assets/photos/` with your own photo under the same name, or add a new file there and change its path in `content/site.json` (the hero photo is in `index.html`).
 
-Recommended sizes (the design is black & white, so convert photos to B&W or let Claude do it):
+Recommended sizes (the design is black & white; team photos are turned B&W by CSS, the others should be converted before upload):
 
 - Hero: landscape, at least 2000×1250 px.
 - Team: portrait 4:5, at least 720×900 px.
@@ -54,10 +127,10 @@ Compress JPGs before uploading (for example with squoosh.app) so the site stays 
 
 | What | Where |
 | --- | --- |
-| Barber specialties (currently just "Barber") and optional nicknames | `js/config.js` → `barbers` |
-| Opening hours (Mon–Sat 10:00–21:00, Sun 11:00–20:00) | `js/config.js` → `hours` |
-| Gallery, hero and service photos (Unsplash stock) | `assets/photos/` and `js/config.js` → `gallery` |
-| Georgian copy: ask a native speaker to proofread it | `js/i18n.js`, `js/config.js` |
+| Barber specialties (currently just "Barber") and optional nicknames | admin panel → ბარბერები (`content/site.json` → `barbers`) |
+| Opening hours (Mon–Sat 10:00–21:00, Sun 11:00–20:00) | admin panel → სამუშაო საათები (`hours`) |
+| Gallery, hero and service photos (Unsplash stock) | admin panel → გალერეა / სერვისის ბარათები; hero: `assets/photos/hero.jpg` |
+| Georgian copy: ask a native speaker to proofread it | `js/i18n.js`, `content/site.json` |
 
 The address, phone number, booking link and Instagram link are the real ones.
 
@@ -70,6 +143,8 @@ GitHub Pages publishes the site straight from the `main` branch. There is no bui
 https://akakispanderashvili.github.io/Phone-website-/
 
 If you later connect your own domain (for example `gangsterbarbershop.ge`), also update the `canonical`, `og:url` and `og:image` URLs in `index.html` and the paths in `404.html`.
+
+The phone, address and booking link also appear in the static HTML (as a no-JavaScript fallback) and in the search-engine data (`application/ld+json`) in `index.html`. The admin panel updates what visitors see; if the phone or address changes for good, update those spots in `index.html` too.
 
 ## Language
 

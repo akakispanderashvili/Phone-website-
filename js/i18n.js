@@ -1,6 +1,6 @@
 /* ==========================================================================
    TRANSLATIONS: every interface text, Georgian (default) and English.
-   Content such as barbers, prices and hours lives in js/config.js.
+   Content such as barbers, prices and hours lives in content/site.json.
    "{p}" is replaced with a price, e.g. "40 ₾".
    ========================================================================== */
 window.TRANSLATIONS = {
