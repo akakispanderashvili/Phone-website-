@@ -4,71 +4,65 @@ One-page website for **Gangster Barbershop** ([@gangsterbarbershop.ge](https://w
 
 **Live site:** https://akakispanderashvili.github.io/Phone-website-/
 
-Plain HTML, CSS and vanilla JavaScript. There is no build step. Content is edited in an admin panel ([Pages CMS](https://pagescms.org)), described in Georgian below.
+Plain HTML, CSS and vanilla JavaScript. There is no build step. Content is edited in a visual admin panel at [`/admin/`](https://akakispanderashvili.github.io/Phone-website-/admin/) (or in [Pages CMS](https://pagescms.org)), described in Georgian below.
 
 ## ადმინ პანელი (მეპატრონისთვის)
 
-ფასები, სერვისის ბარათები, ბარბერები, სამუშაო საათები, კონტაქტები და გალერეის ფოტოები იცვლება ადმინ პანელიდან, კოდის გარეშე. ადმინ პანელი არის **Pages CMS**: https://app.pagescms.org
+**ადმინი:** https://akakispanderashvili.github.io/Phone-website-/admin/
 
-ყოველი შენახვის შემდეგ საიტი თავისით განახლდება **1–2 წუთში**. თუ ცვლილება არ ჩანს, გვერდი განაახლეთ (ტელეფონზე: ჩამოსქროლეთ ზემოდან ქვემოთ).
+ადმინში საიტი ზუსტად ისე ჩანს, როგორც სტუმრებისთვის. **დააჭირეთ იმას, რისი შეცვლაც გინდათ**: ფასს, სერვისის ბარათს, ბარბერს, გალერეის ფოტოს, ტელეფონს ან საათებს. ქვემოთ (კომპიუტერზე მარჯვნივ) გაიხსნება ფორმა და ცვლილება საიტზე მაშინვე ჩანს. რაც ახლა იცვლება, მონიშნულია წარწერით „ახლა იცვლება". ზედა ღილაკებითაც შეიძლება სექციის გახსნა: **სერვისები · ფასები · გუნდი · გალერეა · კონტაქტი და საათები**.
 
-### ერთჯერადი მომზადება (აკეთებს ის, ვისაც GitHub-ზე ეს რეპოზიტორია ეკუთვნის)
+ბოლოს დააჭირეთ **გამოქვეყნებას** (ზემოთ მარჯვნივ). ციფრი ღილაკზე აჩვენებს, რამდენი სექცია შეიცვალა. საიტზე ცვლილება **1–2 წუთში** გამოჩნდება. სანამ გამოაქვეყნებთ, ცვლილებები ამ მოწყობილობაზე ინახება: ფანჯარა შემთხვევით რომ დაიხუროს, შემდეგ ჯერზე აღდგენას შემოგთავაზებთ.
 
-1. გახსენით https://app.pagescms.org და შედით **Sign in with GitHub**-ით.
-2. დააყენეთ Pages CMS-ის GitHub App რეპოზიტორიაზე `akakispanderashvili/Phone-website-` (საიტი თავად შემოგთავაზებთ).
-3. გახსენით პროექტი `Phone-website-`, ბრენჩი `main`.
-4. მარცხნივ **Collaborators** → **Invite collaborator** → ჩაწერეთ მეპატრონის ელ-ფოსტა → **Send invitations**.
+### ერთჯერადი მომზადება: შესვლის გასაღები
 
-მეპატრონეს GitHub-ის ანგარიში არ სჭირდება.
+გასაღებს ერთხელ ქმნის ის, ვისაც GitHub-ზე საიტი ეკუთვნის:
 
-### შესვლა ადმინში
+1. GitHub → **Settings** → **Developer settings** → **Personal access tokens** → **Fine-grained tokens** → **Generate new token**.
+2. **Repository access**: **Only select repositories** → `Phone-website-`.
+3. **Permissions** → **Contents**: **Read and write**. სხვა არაფერი.
+4. აირჩიეთ ვადა (**Expiration**), დააჭირეთ **Generate token** და დააკოპირეთ `github_pat_…`.
+5. მეპატრონის ტელეფონზე გახსენით ადმინი, ჩასვით გასაღები, დატოვეთ მონიშნული **დამახსოვრება ამ მოწყობილობაზე** და დააჭირეთ **შესვლას**. შემდეგ ჯერზე ადმინი პირდაპირ გაიხსნება.
 
-1. გახსენით მოსაწვევი წერილი ელ-ფოსტაში და დააჭირეთ ბმულს (ან გახსენით https://app.pagescms.org).
-2. აირჩიეთ **Continue with email** და ჩაწერეთ **იგივე ელ-ფოსტა**, რომელზეც მოსაწვევი მოვიდა. ელ-ფოსტაზე მოვა 6-ნიშნა კოდი: ჩაწერეთ.
-3. აირჩიეთ პროექტი **Phone-website-**.
-4. მარცხენა მენიუში გახსენით **საიტის შინაარსი**. ფოტოები ცალკე არის **ფოტოები**-ში.
+გასაღებით მხოლოდ ამ საიტის ფაილების შეცვლა შეიძლება. არავის გაუზიაროთ. თუ ვადა გაუვიდა ან ტელეფონი დაიკარგა, GitHub-ზე წაშალეთ ძველი და შექმენით ახალი. ადმინიდან გასასვლელად: **⋯** → **გასვლა**.
 
-ფორმაში სექციებია: **ფასები**, **სერვისის ბარათები**, **ბარბერები**, **სამუშაო საათები**, **კონტაქტები**, **გალერეა**. ჩანაწერზე დაჭერით ის იხსნება, გადათრევით იცვლება რიგითობა.
+გასაღების გარეშე შეგიძლიათ დააჭიროთ **მხოლოდ დათვალიერებას**: ყველაფერს ნახავთ და სცდით, მაგრამ შენახვა არ მოხდება.
 
 ### როგორ შევცვალო ფასი
 
-1. **საიტის შინაარსი** → **ფასები**.
-2. გახსენით კატეგორია (მაგ. **თმა**), შემდეგ საჭირო მომსახურება (მაგ. **ფეიდი**).
-3. ველში **ფასი (₾)** ჩაწერეთ ახალი ფასი, **მხოლოდ რიცხვი** (მაგ. `45`). ₾ ნიშანი თავისით ემატება.
-4. საჭიროების შემთხვევაში შეცვალეთ **ხანგრძლივობა (წუთი)**.
-5. დააჭირეთ **Save**-ს (ზემოთ მარჯვნივ).
+1. გახსენით ადმინი და ჩამოსქროლეთ **„სრული ფასების"** სიამდე (ან დააჭირეთ ზემოთ **ფასები**).
+2. დააჭირეთ საჭირო ფასს, მაგ. **ფეიდი … 40 ₾**. გაიხსნება მისი ფორმა.
+3. ველში **ფასი** ჩაწერეთ ახალი რიცხვი, მაგ. `45`. ₾ ნიშანი თავისით ემატება. საჭიროებისას შეცვალეთ **წუთი**.
+4. დააჭირეთ **მზადაა**, შემდეგ **გამოქვეყნებას**.
 
-ახალი მომსახურება: კატეგორიის სიის ბოლოში დააჭირეთ **Add item**-ს და შეავსეთ სახელი ქართულად და ინგლისურად, ფასი და წუთები. წასაშლელად ჩანაწერთან აირჩიეთ **Remove item**.
+ახალი მომსახურება: კატეგორიის ბოლოში **+ მომსახურების დამატება**. რიგითობა: ისრები **↑ ↓**. წაშლა: **🗑** (შემთხვევით წაშლის შემთხვევაში დააჭირეთ **დაბრუნებას**).
 
-თუ სერვისის დიდ ბარათზე ფასი „-დან" უნდა შეიცვალოს (მაგ. „30 ₾-დან"), ის ცალკეა: **სერვისის ბარათები** → ბარათი → **ფასი „-დან" (₾)**.
+სერვისის დიდ ბარათზე ფასი „-დან" (მაგ. „30 ₾-დან") ცალკეა: დააჭირეთ თვითონ ბარათს.
 
 > ფასები ჯავშნის გვერდზეც არის (aichatbot.ge): იქაც ერთნაირად შეცვალეთ.
 
 ### როგორ შევცვალო ფოტო
 
-1. **საიტის შინაარსი** → **ბარბერები**, **გალერეა** ან **სერვისის ბარათები**.
-2. გახსენით საჭირო ჩანაწერი და ველში **ფოტო** დააჭირეთ ფოტოს.
-3. აირჩიეთ **Upload**, ატვირთეთ ფოტო კომპიუტერიდან ან ტელეფონიდან და მონიშნეთ ის. (ან აირჩიეთ უკვე ატვირთული ფოტო.)
-4. გალერეაში შეცვალეთ **წარწერაც**, ქართულად და ინგლისურად.
-5. დააჭირეთ **Save**-ს.
+1. დააჭირეთ ფოტოს საიტზე: ბარბერს, გალერეის ფოტოს ან სერვისის ბარათს.
+2. ფორმაში დააჭირეთ **ფოტოს შეცვლას** და აირჩიეთ ფოტო ტელეფონიდან ან კომპიუტერიდან.
+3. ფოტო თავისით მცირდება და იკუმშება (საიტი სწრაფი რჩება). გალერეისა და სერვისების ფოტო ავტომატურად შავ-თეთრი ხდება, როგორც საიტის დიზაინი; ფერადი თუ გინდათ, მოხსენით **შავ-თეთრად**.
+4. გალერეაში ჩაწერეთ **წარწერაც**, ქართულად და ინგლისურად.
+5. **მზადაა** → **გამოქვეყნება**.
 
-ახალი ფოტო გალერეაში: **გალერეა** → **Add item**. კომპიუტერზე 1-ლი და მე-6 ფოტო უფრო დიდია, ხოლო რიგები ლამაზად ივსება 8 ან 12 ფოტოთი.
+ახალი ფოტო გალერეაში: **გალერეა** → **+ ფოტოს დამატება**. კომპიუტერზე 1-ლი და მე-6 ფოტო უფრო დიდია, ხოლო რიგები ლამაზად ივსება 8 ან 12 ფოტოთი.
 
-ფოტოს რჩევები:
+ფოტოს რჩევები: ბარბერი და სერვისის ბარათი ვერტიკალური (4:5), გალერეა კვადრატული. ფოტო ფორმაში იმავე ფორმით ჩანს, როგორც საიტზე.
 
-- ფორმატი: JPG, PNG ან WEBP, მაქსიმუმ 5 MB. ტელეფონის ფოტოები ჯობია ჯერ შეკუმშოთ (მაგ. https://squoosh.app), რომ საიტი სწრაფად ჩაიტვირთოს.
-- ბარბერი: ვერტიკალური (4:5), მინიმუმ 720×900. საიტზე ავტომატურად შავ-თეთრად ჩანს.
-- გალერეა: კვადრატული, მინიმუმ 1000×1000. სერვისის ბარათი: ვერტიკალური (4:5), მინიმუმ 800×1000.
-- საიტის დიზაინი შავ-თეთრია. გალერეისა და სერვისის ფოტოები ისე გამოჩნდება, როგორც ატვირთავთ, ამიტომ ფერადი ფოტო ჯობია ჯერ შავ-თეთრად გადააკეთოთ.
+### სხვა
 
-### სხვა ცვლილებები
+- **ინგლისური ვერსია:** ზემოთ **ქარ / EN**, რომ ნახოთ, როგორ გამოიყურება საიტი ინგლისურად. ყველა ტექსტს ორი ველი აქვს: **ქარ** და **EN**.
+- **ცვლილებების გაუქმება:** **⋯** → **ცვლილებების გაუქმება** (დაბრუნდება ის, რაც ახლა საიტზეა).
+- **თუ ორ მოწყობილობაზე ერთდროულად რედაქტირებთ**, ადმინი გაგაფრთხილებთ და გკითხავთ, რომელი ვერსია დატოვოს.
+- ყოველი გამოქვეყნება GitHub-ზე ინახება, ამიტომ ნებისმიერი შეცდომის გასწორება და ძველი ვერსიის დაბრუნება ყოველთვის შეიძლება.
 
-- **სამუშაო საათები**: დღეები (ქართულად/ინგლისურად) და საათები, მაგ. `10:00 – 21:00`.
-- **კონტაქტები**: ტელეფონი (ისე, როგორც საიტზე უნდა ჩანდეს), ჯავშნის ბმული, Instagram-ის ბმული, მისამართი და მისამართი რუკისთვის.
-- **ბარბერები**: სახელი, ზედმეტსახელი (არასავალდებულო), სპეციალობა, ფოტო. ახალი ბარბერი: **Add item**.
+### სათადარიგო ადმინი: Pages CMS
 
-ყოველი ცვლილება ინახება GitHub-ზე, ამიტომ ნებისმიერი შეცდომის გასწორება და ძველი ვერსიის დაბრუნება ყოველთვის შეიძლება.
-
+იგივე შინაარსის შეცვლა შეიძლება https://app.pagescms.org-დანაც (ჩვეულებრივი ფორმები, საიტის სახის გარეშე). შესვლა: GitHub-ით, ან ელ-ფოსტით, თუ რეპოზიტორიის მფლობელმა **Collaborators**-იდან მოგიწვიათ. პროექტი **Phone-website-** → **საიტის შინაარსი**.
 
 ## Structure
 
@@ -76,7 +70,8 @@ Plain HTML, CSS and vanilla JavaScript. There is no build step. Content is edite
 index.html              page markup, SEO and Open Graph tags
 404.html                "page not found" page
 content/site.json       EDITABLE CONTENT: prices, services, barbers, hours, contacts, gallery
-.pages.yml              admin panel (Pages CMS) forms for content/site.json; uploads go to assets/photos/
+admin/                  visual admin panel: index.html, admin.css, admin.js, preview.css
+.pages.yml              backup admin (Pages CMS) forms for content/site.json; uploads go to assets/photos/
 css/style.css           all styles (colors are CSS variables at the top)
 js/content-fallback.js  safety-net copy of content/site.json (do not edit by hand)
 js/i18n.js              all interface text in Georgian (ka) and English (en)
@@ -93,7 +88,9 @@ assets/                 favicon, social preview image
 
 ## Editing content
 
-The owner edits content in the admin panel (see the Georgian guide above). Everything it edits lives in **`content/site.json`**, which you can also edit by hand:
+The owner edits content in the admin panel (see the Georgian guide above).
+
+**How `/admin/` works.** It loads the real page in a frame (`index.html?admin=1`); in that mode `js/main.js` doesn't fetch `site.json` and exposes `window.GangsterSite.render(content)`, so the preview is drawn by the site's own code. `admin/preview.css` adds the edit outlines and badges. Publishing uses the GitHub REST API with a fine-grained token (Contents: read and write, this repository only) and makes **one commit** on `main` with `content/site.json`, a regenerated `js/content-fallback.js` and any new photos (resized in the browser, saved as `assets/photos/{team,gallery,services}/…jpg`). Before committing it checks that `site.json` hasn't changed since it was loaded. Unpublished drafts are kept in `localStorage`. The token is stored in the browser (`localStorage`, or `sessionStorage` if "remember" is unticked); note that every GitHub Pages site of the same account shares the `akakispanderashvili.github.io` origin. The repository owner, branch and paths are at the top of `admin/admin.js`. Everything it edits lives in **`content/site.json`**, which you can also edit by hand:
 
 - **prices:** grouped by `category`; each item has `name`, `price` (GEL; the ₾ sign is added automatically) and `minutes` (leave empty to hide). Copied from the booking page: keep them in sync.
 - **services:** the 3 big cards: `name`, `desc`, `priceFrom` (the cheapest price in that group), `duration` and `image`.

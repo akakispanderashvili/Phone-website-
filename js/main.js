@@ -6,6 +6,8 @@
   'use strict';
 
   var CONTENT_URL = 'content/site.json';
+  // ?admin=1: the page is the live preview inside admin/ and gets its content from there.
+  var ADMIN = /[?&]admin=1(&|$)/.test(location.search);
   var FALLBACK = window.SITE_CONTENT_FALLBACK || {};
   var C = null; // filled in by loadContent()
   var T = window.TRANSLATIONS;
@@ -328,6 +330,12 @@
   initNav();
   initLightbox();
   setLang(storedLang(), false);
-  loadContent();
+  // Used by admin/ to preview unsaved changes with the real page code.
+  window.GangsterSite = {
+    render: function (content) { C = null; useContent(JSON.parse(JSON.stringify(content || {}))); },
+    setLang: function (l) { setLang(l, false); },
+    getLang: function () { return lang; },
+  };
+  if (!ADMIN) loadContent();
   requestAnimationFrame(function () { document.body.classList.add('is-loaded'); });
 })();

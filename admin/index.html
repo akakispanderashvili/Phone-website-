@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ka">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ადმინ პანელი | Gangster Barbershop</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0B0B0B">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=Noto+Sans+Georgian:wdth,wght@62.5..100,400..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css?v=20261218-3">
+</head>
+<body>
+  <!-- ============ TOP BAR ============ -->
+  <header class="bar">
+    <div class="bar__row">
+      <a class="bar__brand" href="../" target="_blank" rel="noopener" title="ლაივ საიტის გახსნა">
+        <span class="bar__word">Gangster</span>
+        <span class="bar__sub">ადმინ<br>პანელი</span>
+      </a>
+      <p class="bar__status" id="status" role="status" aria-live="polite"></p>
+      <div class="bar__tools">
+        <div class="seg" role="group" aria-label="საიტის ენა გადახედვისთვის">
+          <button type="button" class="seg__btn" data-lang="ka" aria-pressed="true">ქარ</button>
+          <button type="button" class="seg__btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="btn btn--ghost btn--icon" id="menu-btn" aria-haspopup="true" aria-expanded="false" aria-controls="menu" title="მეტი">
+          <span aria-hidden="true">⋯</span><span class="sr">მეტი</span>
+        </button>
+        <button type="button" class="btn btn--light" id="publish" disabled>
+          <span class="publish__label">გამოქვეყნება</span><span class="publish__count" id="publish-count" hidden></span>
+        </button>
+      </div>
+    </div>
+    <nav class="chips" aria-label="სექციები">
+      <span class="chips__label">შეცვალე:</span>
+      <button type="button" class="chip" data-section="services">სერვისები</button>
+      <button type="button" class="chip" data-section="prices">ფასები</button>
+      <button type="button" class="chip" data-section="team">გუნდი</button>
+      <button type="button" class="chip" data-section="gallery">გალერეა</button>
+      <button type="button" class="chip" data-section="contacts">კონტაქტი და საათები</button>
+    </nav>
+    <div class="menu" id="menu" hidden>
+      <button type="button" class="menu__btn" id="discard">ცვლილებების გაუქმება</button>
+      <a class="menu__btn" href="../" target="_blank" rel="noopener">ლაივ საიტის გახსნა ↗</a>
+      <button type="button" class="menu__btn" id="help-btn">როგორ მუშაობს?</button>
+      <button type="button" class="menu__btn" id="logout">გასვლა</button>
+    </div>
+  </header>
+
+  <div class="banner" id="view-banner" hidden>
+    <span>დათვალიერების რეჟიმი: ცვლილებები არ შეინახება.</span>
+    <button type="button" class="banner__btn" data-action="login">შესვლა</button>
+  </div>
+
+  <!-- ============ PREVIEW + EDITOR ============ -->
+  <main class="stage" id="stage">
+    <iframe class="preview" id="preview" title="საიტის გადახედვა" src="../index.html?admin=1"></iframe>
+
+    <aside class="panel" id="panel" aria-labelledby="panel-title" hidden>
+      <div class="panel__grip" aria-hidden="true"></div>
+      <header class="panel__head">
+        <div>
+          <p class="panel__kicker">რედაქტირება</p>
+          <h2 class="panel__title" id="panel-title" tabindex="-1"></h2>
+        </div>
+        <button type="button" class="btn btn--ghost btn--icon" id="panel-close" title="დახურვა (Esc)">
+          <span aria-hidden="true">✕</span><span class="sr">დახურვა</span>
+        </button>
+      </header>
+      <p class="panel__hint" id="panel-hint"></p>
+      <form class="panel__body" id="panel-body" novalidate></form>
+      <footer class="panel__foot">
+        <p class="panel__note">ცვლილებები მარცხნივ / ზემოთ მაშინვე ჩანს. საიტზე აისახება მხოლოდ <b>გამოქვეყნების</b> შემდეგ.</p>
+        <button type="button" class="btn btn--light btn--block" id="panel-done">მზადაა</button>
+      </footer>
+    </aside>
+  </main>
+
+  <!-- ============ LOGIN ============ -->
+  <div class="screen" id="login" hidden>
+    <form class="card" id="login-form" novalidate>
+      <p class="card__word" aria-hidden="true">Gangster</p>
+      <h1 class="card__title">ადმინ პანელი</h1>
+      <p class="card__text">აქ იცვლება ფასები, სერვისები, გუნდი, გალერეა და კონტაქტები. საიტი ზუსტად ისე ჩანს, როგორც სტუმრებისთვის: დააჭირეთ იმას, რისი შეცვლაც გინდათ.</p>
+      <label class="field">
+        <span class="field__label">შესვლის გასაღები</span>
+        <input class="input" id="token" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" placeholder="github_pat_…" required>
+        <span class="field__error" id="login-error" role="alert"></span>
+      </label>
+      <label class="check">
+        <input type="checkbox" id="remember" checked>
+        <span>დამახსოვრება ამ მოწყობილობაზე</span>
+      </label>
+      <button type="submit" class="btn btn--light btn--block btn--lg" id="login-submit">შესვლა</button>
+      <button type="button" class="btn btn--ghost btn--block" data-action="view">მხოლოდ დათვალიერება (შენახვის გარეშე)</button>
+      <details class="howto">
+        <summary>როგორ მივიღო გასაღები?</summary>
+        <p>გასაღებს ერთხელ ქმნის ის, ვისაც GitHub-ზე საიტი ეკუთვნის:</p>
+        <ol>
+          <li>GitHub → <b>Settings</b> → <b>Developer settings</b> → <b>Personal access tokens</b> → <b>Fine-grained tokens</b> → <b>Generate new token</b>.</li>
+          <li><b>Repository access</b>: <b>Only select repositories</b> → <code>Phone-website-</code>.</li>
+          <li><b>Permissions</b> → <b>Contents</b>: <b>Read and write</b>.</li>
+          <li>ვადა (Expiration) აირჩიეთ, დააჭირეთ <b>Generate token</b> და დააკოპირეთ <code>github_pat_…</code>.</li>
+        </ol>
+        <p>გასაღებით მხოლოდ ამ საიტის ფაილების შეცვლა შეიძლება. არავის გაუზიაროთ.</p>
+      </details>
+    </form>
+  </div>
+
+  <!-- ============ DIALOG + TOASTS ============ -->
+  <div class="screen screen--dim" id="dialog" hidden>
+    <div class="card card--dialog" role="alertdialog" aria-modal="true" aria-labelledby="dialog-title" aria-describedby="dialog-text">
+      <h2 class="card__title card__title--sm" id="dialog-title"></h2>
+      <p class="card__text" id="dialog-text"></p>
+      <div class="card__actions" id="dialog-actions"></div>
+    </div>
+  </div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <input type="file" id="file" accept="image/jpeg,image/png,image/webp,image/*" hidden>
+
+  <noscript><p class="noscript">ადმინ პანელს JavaScript სჭირდება.</p></noscript>
+  <script src="admin.js?v=20261218-3"></script>
+</body>
+</html>
