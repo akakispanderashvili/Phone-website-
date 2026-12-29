@@ -213,7 +213,27 @@ body.is-loaded .hero__kicker, body.is-loaded .hero__row { opacity: 1; transform:
 .prices__note { color: var(--muted); font-size: 14px; }
 .menu-groups { display: grid; gap: 56px 72px; margin-top: 44px; }
 @media (min-width: 860px) { .menu-groups { grid-template-columns: 1fr 1fr; align-items: start; } }
-.menu-group__title { font: 400 26px/1 var(--display); text-transform: uppercase; letter-spacing: .02em; padding-bottom: 14px; border-bottom: 1px solid var(--line-2); }
+.menu-group__title { font: 400 26px/1 var(--display); text-transform: uppercase; letter-spacing: .02em; border-bottom: 1px solid var(--line-2); }
+.menu-group__toggle { display: flex; align-items: center; gap: 12px; width: 100%; padding: 0 0 14px; background: none; border: 0; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; text-align: left; cursor: default; }
+.menu-group__name { flex: 1; }
+.menu-group__count, .menu-group__icon { display: none; }
+/* Phones: each category folds, so the list isn't one long scroll */
+@media (max-width: 859px) {
+  .menu-groups { gap: 0; margin-top: 8px; }
+  .menu-group__title { font-size: 20px; margin: 0; }
+  html[lang="ka"] .menu-group__title { font-size: 19px; }
+  .menu-group__toggle { padding: 20px 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .menu-group__count { display: block; font: 500 12px/1 var(--body); color: var(--dim); letter-spacing: .04em; }
+  .menu-group__icon { display: block; position: relative; width: 14px; height: 14px; flex: none; }
+  .menu-group__icon::before, .menu-group__icon::after { content: ''; position: absolute; left: 0; top: 6px; width: 14px; height: 1.5px; background: currentColor; transition: transform .3s var(--ease); }
+  .menu-group__icon::after { transform: rotate(90deg); }
+  .menu-group.is-open .menu-group__icon::after { transform: rotate(0); }
+  .menu-group__body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s var(--ease); }
+  .menu-group.is-open .menu-group__body { grid-template-rows: 1fr; }
+  .menu-group__body > .menu { overflow: hidden; min-height: 0; }
+  .menu-group:not(.is-open) .menu-group__body { visibility: hidden; transition: grid-template-rows .35s var(--ease), visibility 0s .35s; }
+  .menu-group.is-open .menu-group__body > .menu { padding-bottom: 12px; }
+}
 .menu { display: grid; }
 .menu__item { display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: 4px 14px; padding: 16px 0; border-bottom: 1px solid var(--line); }
 .menu__name { font-weight: 600; font-size: 17px; }

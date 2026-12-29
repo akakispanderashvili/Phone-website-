@@ -72,6 +72,19 @@
       '</li>';
   }
 
+  // Price categories open on phones. The first one starts open; the admin preview (an iframe) shows all.
+  var openGroups = { 0: true };
+  var inFrame = (function () { try { return window.self !== window.top; } catch (e) { return true; } })();
+  el('#price-list').addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.menu-group__toggle');
+    if (!b) return;
+    var g = b.closest('.menu-group');
+    var open = !g.classList.contains('is-open');
+    g.classList.toggle('is-open', open);
+    b.setAttribute('aria-expanded', String(open));
+    openGroups[b.getAttribute('data-group')] = open;
+  });
+
   var two = function (n) { return ('0' + n).slice(-2); };
   var money = function (n) { return esc(n) + '&nbsp;' + esc(C.currency); };
   var bookLink = function (cls, label) {
@@ -111,9 +124,16 @@
     }).join('');
 
     // Full price list
-    el('#price-list').innerHTML = list(C.prices).map(function (g) {
-      return '<div class="menu-group reveal"><h4 class="menu-group__title">' + esc(pick(g.category)) + '</h4>' +
-        '<ul class="menu">' + list(g.items).map(priceItem).join('') + '</ul></div>';
+    // On phones each category folds open/closed (see .menu-group in style.css); on wide screens all are shown.
+    el('#price-list').innerHTML = list(C.prices).map(function (g, i) {
+      var open = inFrame || openGroups[i];
+      var items = list(g.items);
+      return '<div class="menu-group reveal' + (open ? ' is-open' : '') + '">' +
+        '<h4 class="menu-group__title"><button type="button" class="menu-group__toggle" data-group="' + i + '" aria-expanded="' + open + '" aria-controls="price-group-' + i + '">' +
+          '<span class="menu-group__name">' + esc(pick(g.category)) + '</span>' +
+          '<span class="menu-group__count">' + items.length + '</span>' +
+          '<span class="menu-group__icon" aria-hidden="true"></span></button></h4>' +
+        '<div class="menu-group__body" id="price-group-' + i + '"><ul class="menu">' + items.map(priceItem).join('') + '</ul></div></div>';
     }).join('');
 
     // Gallery
