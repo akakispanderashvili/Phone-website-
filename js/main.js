@@ -72,8 +72,8 @@
       '</li>';
   }
 
-  // Price categories open on phones. The first one starts open; the admin preview (an iframe) shows all.
-  var openGroups = { 0: true };
+  // Price categories open on phones. All start closed; the admin preview (an iframe) shows all.
+  var openGroups = {};
   var inFrame = (function () { try { return window.self !== window.top; } catch (e) { return true; } })();
   el('#price-list').addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('.menu-group__toggle');
